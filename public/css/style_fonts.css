@@ -1,0 +1,32 @@
+@import url("https://use.typekit.net/ydn2ort.css");
+* {
+    -webkit-font-smoothing: antialiased;
+    box-sizing: border-box;
+}
+@font-face {
+    font-family: "Super Frosting";
+    src: url("../fonts/Super Frosting/Super Frosting.ttf") format("truetype");
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+}
+
+
+p {
+    font-family: "brevia", sans-serif;
+    font-weight: 400;
+}
+
+medium {
+    font-family: "brevia", sans-serif;
+    font-weight: 500;
+}
+
+strong {
+    font-family: "brevia", sans-serif;
+    font-weight: 700;
+}
+
+
+
+

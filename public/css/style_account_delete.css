@@ -1,0 +1,49 @@
+/* Les boutons utilisent les classes communes
+   (.site-button, .site-button__danger) définies dans style.css */
+
+.account-delete {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.account-delete > * {
+    grid-column: 4 / span 6;
+}
+
+.account-delete__title {
+    grid-column: 1 / -1;
+    text-align: center;
+}
+
+.account-delete__text {
+    text-align: center;
+}
+
+.account-delete__form {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: var(--spacing-md);
+}
+
+/* Bouton secondaire « Annuler » */
+.account-delete__cancel {
+    background-color: transparent;
+}
+
+.dark-mode .account-delete__cancel {
+    border-color: var(--color-text-white);
+    color: var(--color-text-white);
+}
+
+.dark-mode .account-delete__cancel:hover,
+.dark-mode .account-delete__cancel:focus-visible {
+    border-color: var(--color-title-red);
+    color: var(--color-text-black);
+}
+
+@media (max-width: 1024px) {
+    .account-delete > * {
+        grid-column: 1 / -1;
+    }
+}

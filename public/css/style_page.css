@@ -1,0 +1,126 @@
+
+/* ===== SHOP-LIST, SHOP-CARD ET SHOP-PHOTOS ===== */
+
+.shop-list {
+  display: grid;
+  grid-template-columns: repeat(var(--grid-card-columns), 1fr);
+  gap: var(--spacing-xl);
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: var(--spacing-xxl);
+}
+
+.shop-card {
+  border-radius: var(--border-radius-xs);
+  padding: var(--spacing-md);
+  text-align: center;
+}
+
+.shop-card__body {
+  display: flex;
+  flex-direction: column;
+}
+
+.shop-card__figure {
+  margin: 0;
+}
+
+.shop-card__image {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  border-radius: 50%;
+  display: block;
+}
+
+.shop-card__caption {
+  margin-top: var(--spacing-md);
+  font-size: var(--text-body-xs);
+  line-height: var(--text-btn-line);
+  min-height: calc(2 * var(--text-btn-line));
+}
+
+.shop-card__title {
+  margin-top: var(--spacing-md);
+}
+
+.shop-card__link {
+  text-decoration: none;
+  color: var(--color-title-red);
+}
+
+.shop-card__rating,
+.shop-card__description {
+  margin-top: var(--spacing-md);
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+
+.shop-card__tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--spacing-sm);
+  list-style: none;
+  padding: 0;
+  margin-top: var(--spacing-md);
+  text-align: left;
+}
+
+.shop-card__tag {
+  color: var(--color-text-black);
+  border: var(--border-default);
+  border-radius: 999px;
+  padding: var(--spacing-xs) var(--spacing-md);
+  background: var(--color-background-white);
+  font-size: var(--text-body-xs);
+  line-height: var(--text-btn-line);
+}
+
+.shop-card__tag--active {
+  background: var(--color-btn-green);
+  font-weight: var(--font-bold);
+}
+
+.shop-card address {
+  margin-top: var(--spacing-md);
+  text-align: left;
+}
+
+.shop-photos {
+  display: grid;
+  grid-template-columns: repeat(var(--grid-card-columns), 1fr);
+  gap: var(--spacing-lg);
+  list-style: none;
+  padding: 0;
+}
+
+.shop-photos img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: var(--border-radius-xs);
+  display: block;
+}
+
+/* ===== Responsive ===== */
+
+@media (max-width: 1024px) {
+  .shop-list {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .shop-photos {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
+  .shop-list {
+    grid-template-columns: 1fr;
+    padding: var(--spacing-lg) 0;
+  }
+
+  .shop-photos {
+    grid-template-columns: 1fr;
+  }
+}

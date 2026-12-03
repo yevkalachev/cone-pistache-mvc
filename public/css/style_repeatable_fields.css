@@ -1,0 +1,97 @@
+/* ===== CHAMPS RÉPÉTABLES (<repeatable-fields>) ===== */
+
+repeatable-fields {
+    display: block;
+}
+
+/* Cache les divs quand le JS ajoute l'attribut hidden */
+repeatable-fields > div[hidden] {
+    display: none !important;
+}
+
+/* Espacement entre les champs (URL, Légende) */
+repeatable-fields > div {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-sm);
+    margin-bottom: var(--spacing-md);
+}
+
+repeatable-fields > div > h2 {
+    margin-bottom: var(--spacing-xs);
+}
+
+/* =========================================================
+   BOUTONS : On les centre et on les empêche de s'étirer
+   ========================================================= */
+
+.repeatable-fields__controls {
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: var(--spacing-md);
+    margin-top: var(--spacing-md);
+    margin-bottom: var(--spacing-md);
+}
+
+/* On écrase le width: 100% de .site-button */
+.repeatable-fields__controls > button.site-button {
+    display: inline-flex !important;
+    align-items: center;
+    justify-content: center;
+
+    /* On force la largeur automatique (taille du texte) */
+    width: auto !important;
+    flex: 0 0 auto !important;
+
+    padding: var(--spacing-sm) var(--spacing-xl) !important;
+    background-color: var(--color-btn-green) !important;
+    color: var(--color-text-black) !important;
+    border: var(--border-default) !important;
+    border-radius: var(--border-radius-xs) !important;
+    font-family: var(--font-secondary) !important;
+    font-size: var(--text-btn-size) !important;
+    font-weight: var(--font-bold) !important;
+    min-height: 2.75rem;
+    cursor: pointer;
+}
+
+.repeatable-fields__controls > button.site-button:hover,
+.repeatable-fields__controls > button.site-button:focus-visible {
+    background-color: var(--color-hoverbtn-brown) !important;
+    border-color: var(--color-title-red) !important;
+    outline: var(--outline-highlight);
+}
+
+.repeatable-fields__button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.repeatable-fields__controls > button.site-button:disabled:hover {
+    background-color: var(--color-btn-green) !important;
+    border-color: var(--color-text-black) !important;
+    outline: none;
+}
+
+/* =========================================================
+   CORRECTION EXCLUSIVE POUR LA PAGE ÉDITION (/shops/edit)
+   ========================================================= */
+
+.shop-edit__form > fieldset:not(.shop-edit__categories) {
+    display: flex !important;
+    flex-direction: column;
+    gap: var(--spacing-md);
+    background-color: var(--color-footer-brown);
+    border-radius: var(--spacing-xxl) !important;
+    border: var(--border-default);
+    margin-bottom: var(--spacing-xl);
+    padding: var(--spacing-xl) !important;
+    overflow: hidden;
+}
+
+.shop-edit__form > fieldset:not(.shop-edit__categories) > legend {
+    display: none;
+}

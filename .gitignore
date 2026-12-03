@@ -1,0 +1,5 @@
+vendor/
+.idea/
+*.bak
+.env
+database.local.php

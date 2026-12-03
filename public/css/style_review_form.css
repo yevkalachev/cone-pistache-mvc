@@ -1,0 +1,56 @@
+/* Les champs et les boutons utilisent les classes communes
+   (.site-form-*, .site-button) définies dans style.css */
+
+.review-create {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.review-create > * {
+    grid-column: 4 / span 6;
+}
+
+.review-create__title {
+    grid-column: 1 / -1;
+    text-align: center;
+}
+
+.review-form__text {
+    min-height: 8rem;
+    resize: vertical;
+    line-height: var(--text-body-base-line);
+}
+
+.review-form__actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: var(--spacing-md);
+}
+
+/* Bouton secondaire « Annuler » */
+.review-form__cancel {
+    background-color: transparent;
+}
+
+.dark-mode .review-form__cancel {
+    border-color: var(--color-text-white);
+    color: var(--color-text-white);
+}
+
+.dark-mode .review-form__cancel:hover,
+.dark-mode .review-form__cancel:focus-visible {
+    border-color: var(--color-title-red);
+    color: var(--color-text-black);
+}
+
+/* Formulaire ajouté par reviews.js dans la page Détails d'une crèmerie */
+.review-list .review-form {
+    margin-top: var(--spacing-md);
+}
+
+@media (max-width: 1024px) {
+    .review-create > * {
+        grid-column: 1 / -1;
+    }
+}

@@ -1,0 +1,54 @@
+
+/* ===== INFORMATIONS DU COMPTE ===== */
+
+.user-detail__info {
+    display: grid;
+    row-gap: var(--spacing-sm);
+    width: 100%;
+    max-width: 850px;
+    margin: 0 auto var(--spacing-xl);
+    padding: var(--spacing-xxxl);
+    border: var(--border-default);
+    border-radius: var(--border-radius-xxl);
+    /*background-color: var(--color-background-brown);*/
+}
+
+.user-detail__label {
+    font-family: var(--font-secondary);
+    font-size: var(--text-h3-size);
+    font-weight: var(--font-bold);
+    color: var(--color-text-black);
+}
+
+.user-detail__value {
+    width: 100%;
+    margin: 0 0 var(--spacing-md);
+    border-radius: var(--border-radius-xs);
+    color: var(--color-text-black);
+    font-family: var(--font-secondary);
+    overflow-wrap: anywhere;
+}
+
+.user-detail__value:last-child {
+    margin-bottom: 0;
+}
+
+@media (max-width: 600px) {
+    .user-detail__info {
+        padding: var(--spacing-lg);
+    }
+}
+/* ===== BOUTON MODIFIER LE COMPTE ===== */
+
+.user-detail__edit.site-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: fit-content;
+    margin: 0 auto var(--spacing-section);
+    padding: var(--spacing-sm) var(--spacing-xl);
+    background-color: var(--color-btn-green);
+    color: var(--color-text-black);
+    text-align: center;
+    text-decoration: none;
+}

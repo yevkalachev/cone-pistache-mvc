@@ -1,0 +1,376 @@
+
+/* ===== AJOUT D’UNE CRÈMERIE ===== */
+
+.shop-create {
+    width: 100%;
+    padding-bottom: var(--spacing-xxxl);
+}
+
+.shop-create__header {
+    padding: 0 var(--grid-padding) var(--grid-padding);
+    text-align: center;
+}
+
+.shop-create__form {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-xl);
+    max-width: 56.25rem;
+    margin: 0 auto;
+    padding: 0 var(--spacing-xl);
+}
+
+.shop-create__field,
+.shop-create__address > div {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-xs);
+    min-width: 0;
+}
+
+.shop-create__address {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-xl);
+}
+
+.shop-create__form label {
+    font-family: var(--font-secondary);
+    font-weight: var(--font-medium);
+}
+
+.shop-create__form input,
+.shop-create__form select,
+.shop-create__form textarea {
+    width: 100%;
+    min-height: 2.75rem;
+    padding: var(--spacing-sm) var(--spacing-md);
+    border: var(--border-default);
+    border-radius: var(--border-radius-xs);
+    font-family: var(--font-secondary);
+    font-size: var(--text-btn-size);
+    line-height: var(--text-btn-line);
+    color: var(--color-text-black);
+}
+
+.shop-create__form textarea {
+    min-height: 8rem;
+    resize: vertical;
+    line-height: var(--text-body-base-line);
+}
+
+.shop-create__form input#name,
+.shop-create__form textarea#description {
+    background-color: #ffffff;
+}
+
+.shop-create__form input:hover,
+.shop-create__form select:hover,
+.shop-create__form textarea:hover,
+.shop-create__form input:focus,
+.shop-create__form select:focus,
+.shop-create__form textarea:focus {
+    border-color: var(--color-title-red);
+    box-shadow: inset 0 0 0 2px var(--color-title-red);
+}
+
+.shop-create__form input:focus,
+.shop-create__form select:focus,
+.shop-create__form textarea:focus {
+    outline: var(--outline-highlight);
+}
+
+.shop-create__images,
+.shop-create__categories {
+    display: grid;
+    gap: var(--spacing-sm);
+    margin-top: 0;
+}
+
+.shop-create__categories {
+    gap: 0;
+}
+
+.shop-create__images {
+    gap: 0;
+}
+
+.shop-create__images > h2,
+.shop-create__categories > h2 {
+    margin: 0;
+    font-size: var(--text-h3-size);
+    line-height: var(--text-h3-line);
+}
+
+.shop-create__images-panel,
+.shop-create__categories > fieldset {
+    margin: 0;
+    padding: var(--spacing-xl) var(--spacing-xxxl);
+    border: var(--border-default);
+    border-radius: var(--border-radius-xxl);
+    background-color: var(--color-background-brown);
+}
+
+.shop-create__categories > fieldset {
+    min-width: 0;
+}
+
+.shop-create__images-panel fieldset {
+    display: grid;
+    gap: var(--spacing-lg);
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+}
+
+.shop-create__images-panel fieldset > div {
+    display: grid;
+    gap: var(--spacing-xs);
+    align-content: start;
+    min-width: 0;
+}
+
+.shop-create__images-panel h2 {
+    margin: 0 0 var(--spacing-sm);
+    font-family: var(--font-secondary);
+    font-size: var(--text-nav-size);
+    font-weight: var(--font-bold);
+    line-height: var(--text-body-base-line);
+    color: var(--color-text-black);
+}
+
+.shop-create__images-panel legend,
+.shop-create__visually-hidden {
+    position: absolute;
+    width: 0;
+    height: 0;
+    overflow: hidden;
+    opacity: 0;
+}
+
+.shop-create__images-panel .image-preview {
+    overflow: hidden;
+    border-radius: var(--border-radius-xs);
+}
+
+.shop-create__images-panel .image-preview img {
+    display: block;
+    width: 100%;
+}
+
+.shop-create__error,
+.shop-create__images-panel p,
+.shop-create__address p {
+    margin: 0;
+    color: var(--color-title-red);
+    font-size: var(--text-body-xs);
+    font-weight: var(--font-bold);
+}
+
+.shop-create__errors {
+    margin: 0;
+    padding: var(--spacing-md) var(--spacing-xl) var(--spacing-md) var(--spacing-xxl);
+    color: var(--color-title-red);
+}
+
+.shop-create__images-panel > div {
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    gap: var(--spacing-xxxl);
+    margin-top: var(--spacing-md);
+    padding-bottom: var(--spacing-xxxl);
+}
+
+.shop-create__images-panel button {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 auto;
+    width: var(--spacing-xxxl);
+    height: var(--spacing-xxxl);
+    padding: 0;
+    border: var(--border-default);
+    border-radius: 50%;
+    background-color: var(--color-text-white);
+    font-size: var(--text-nav-size);
+    font-weight: var(--font-bold);
+    line-height: 1;
+    cursor: pointer;
+}
+
+.shop-create__images-panel button:hover {
+    background-color: var(--color-btn-green);
+    border-color: var(--color-title-red);
+    outline: var(--outline-highlight);
+}
+
+.shop-create__images-panel button:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+.shop-create__images-panel button::after {
+    position: absolute;
+    top: 100%;
+    left: -1.25rem;
+    width: 5rem;
+    margin-top: var(--spacing-md);
+    font-family: var(--font-secondary);
+    font-size: var(--text-body-xs);
+    font-weight: var(--font-medium);
+    line-height: 1.2;
+    color: var(--color-text-black);
+    text-align: center;
+}
+
+.shop-create__images-panel .bouton-plus::after {
+    content: "Ajouter une photo";
+}
+
+.shop-create__images-panel .bouton-moins::after {
+    content: "Retirer une photo";
+}
+
+.shop-create__category-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--spacing-md);
+}
+
+.shop-create__category {
+    position: relative;
+}
+
+.shop-create__category input {
+    position: absolute;
+    width: 0;
+    height: 0;
+    min-height: 0;
+    padding: 0;
+    border: 0;
+    opacity: 0;
+}
+
+.shop-create__category label {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: var(--spacing-sm) var(--spacing-md);
+    border: var(--border-default);
+    border-radius: 999px;
+    background-color: var(--color-text-white);
+    font-size: var(--text-btn-size);
+    line-height: var(--text-body-base-line);
+    cursor: pointer;
+}
+
+.shop-create__category label:hover {
+    background-color: var(--color-btn-green);
+    border-color: var(--color-title-red);
+    outline: var(--outline-highlight);
+}
+
+.shop-create__category input:checked + label {
+    background-color: var(--color-btn-green);
+    border-color: var(--color-icons-greenDark);
+    font-weight: var(--font-bold);
+}
+
+.shop-create__category input:focus-visible + label {
+    outline: var(--outline-highlight);
+}
+
+.shop-create__actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: var(--spacing-md);
+    padding-top: 0;
+}
+
+.shop-create__cancel,
+.shop-create__submit {
+    width: auto;
+}
+
+.shop-create__cancel {
+    background-color: transparent;
+}
+
+.shop-create__submit {
+    background-color: var(--color-btn-green);
+}
+
+.shop-create__cancel:hover,
+.shop-create__cancel:focus-visible,
+.shop-create__submit:hover,
+.shop-create__submit:focus-visible {
+    background-color: var(--color-hoverbtn-brown);
+    border-color: var(--color-title-red);
+    outline: var(--outline-highlight);
+}
+
+/* ===== MODE SOMBRE ===== */
+
+.dark-mode .shop-create__images-panel,
+.dark-mode .shop-create__images-panel h2,
+.dark-mode .shop-create__categories > fieldset {
+    color: var(--color-text-black);
+}
+
+.dark-mode .shop-create__cancel {
+    border-color: var(--color-text-white);
+    color: var(--color-text-white);
+}
+
+.dark-mode .shop-create__cancel:hover,
+.dark-mode .shop-create__cancel:focus-visible {
+    border-color: var(--color-title-red);
+    color: var(--color-text-black);
+}
+.dark-mode .shop-create__cancel {
+    color: var(--color-text-black);
+}
+
+/* ===== RESPONSIVE ===== */
+
+@media (max-width: 600px) {
+    .shop-create__form {
+        gap: var(--spacing-lg);
+        padding: var(--spacing-lg) var(--spacing-md);
+    }
+
+    .shop-create__images > h2,
+    .shop-create__categories > h2 {
+        font-size: var(--text-h2-size);
+        line-height: var(--text-h2-line);
+    }
+
+    .shop-create__images-panel,
+    .shop-create__categories > fieldset {
+        padding: var(--spacing-lg);
+        border-radius: var(--border-radius-xs);
+    }
+
+    .shop-create__images-panel > div {
+        padding-bottom: var(--spacing-xl);
+    }
+
+    .shop-create__images-panel .bouton-plus::after {
+        content: "Ajouter";
+    }
+
+    .shop-create__images-panel .bouton-moins::after {
+        content: "Retirer";
+    }
+
+    .shop-create__actions,
+    .shop-create__cancel,
+    .shop-create__submit {
+        width: 100%;
+    }
+}
+

@@ -1,0 +1,130 @@
+
+:root {
+    /* ===== COLORS ===== */
+    --color-background-white: #FFF6F9;
+    --color-background-brown: #D1C897;
+    --color-btn-green: #C8D977;
+    --color-hoverbtn-brown: #D1C897;
+    --color-icons-greenDark: #6F8E18;
+    --color-title-red: #B9254F;
+    --color-text-black: #19120C;
+    --color-text-white: #FFF6F9;
+    --color-footer-brown: #D1C897;
+    
+    /* ===== FONTS ===== */
+    --font-primary: "Super Frosting", sans-serif;
+    --font-secondary: "brevia", sans-serif;
+
+    /* ===== FONT WEIGHT ===== */
+    --font-regular: 400;
+    --font-medium: 500;
+    --font-bold: 700;
+
+    /* ===== FONT SCALES ===== */
+    --text-h1-size: 70px;
+    --text-h2-size: 30px;
+    --text-h3-size: 28px;
+    --text-nav-size: 18px;
+    --text-btn-size: 16px;
+    --text-body-xs: 12px;
+    --text-body-large-size: 28px;
+    --text-body-base-size: 25px;
+
+    /* ===== LINE HEIGHT ===== */
+    /* ===== 1rem = 16px ===== */
+    --text-h1-line: 6.1rem;
+    --text-h2-line: 2.6rem;
+    --text-h3-line: 2.3rem;
+    --text-body-large-line: 1.75rem;
+    --text-body-base-line: 1.5rem;
+    --text-btn-line: 1.4rem;
+
+    /* ===== FONT LETTER-SPACING ===== */
+    --text-letter-space: normal;
+
+    /* ===== SPACING ===== */
+    /* ===== 1rem = 16px ===== */
+    --spacing-xs: 4px;
+    --spacing-sm: 8px;
+    --spacing-md: 1rem;
+    --spacing-lg: 1.25rem;
+    --spacing-xl: 1.5rem;
+    --spacing-xxl: 2rem;
+    --spacing-xxxl: 2.5rem;
+    --spacing-section: 6.25rem;
+
+    /* ===== BORDER ===== */
+    --border-default: 1px solid var(--color-text-black);
+
+    /* ===== BORDER RADIUS ===== */
+    --border-radius-xs: 4px;
+    --border-radius-xxl: 2rem;
+    --border-radius-pill: 999px;
+
+    /* ===== OUTLINE ===== */
+    --outline-highlight: 2px solid var(--color-title-red);
+
+    /* ===== TAILLES ===== */
+    --size-icon-button: 2rem;
+    --size-icon: 1.25rem;
+
+    /* ===== GRID ===== */
+    --grid-columns: 12;
+    --grid-gap: 24px;
+    --grid-padding: 32px;
+    --grid-card-columns: 3;
+}
+
+/* ===== Grid ===== */
+.grid {
+    display: grid;
+    grid-template-columns: repeat(var(--grid-columns), 1fr);
+    gap: var(--grid-gap);
+    padding: var(--grid-padding);
+}
+
+.grid__item {
+    grid-column: span 1;
+    background: var(--color-background-white);
+    padding: 16px;
+    border-radius: 8px;
+}
+
+.grid__item--span-6 {
+    grid-column: span 6;
+}
+
+/* ===== Responsive ===== */
+
+/* Tablette */
+@media (max-width: 1024px) {
+    :root {
+        --grid-columns: 8;
+        --grid-padding: 24px;
+    }
+}
+
+/* Mobile */
+@media (max-width: 600px) {
+    :root {
+        --text-h1-size: 34px;
+        --text-h2-size: 22px;
+        --text-h3-size: 20px;
+        --text-nav-size: 18px;
+        --text-body-large-size: 18px;
+        --text-body-base-size: 16px;
+
+        --text-h1-line: 2.6rem;
+        --text-h2-line: 1.8rem;
+        --text-h3-line: 1.6rem;
+
+        --spacing-section: 2.5rem;
+        --spacing-xxxl: 1.5rem;
+        --spacing-xxl: 1rem;
+        --spacing-xl: 1rem;
+
+        --grid-columns: 4;
+        --grid-gap: 16px;
+        --grid-padding: 16px;
+    }
+}

@@ -1,0 +1,617 @@
+/* =========================================================
+   1. LIEN « MODIFIER LA CRÈMERIE »
+   ========================================================= */
+
+.shop-edit__link {
+    display: inline-block;
+    text-decoration: none;
+    color: var(--color-text-black);
+    font-family: var(--font-secondary);
+    font-weight: var(--font-medium);
+    font-size: var(--text-btn-size);
+    line-height: var(--text-btn-line);
+    padding: var(--spacing-xs);
+    border-radius: var(--border-radius-xs);
+    transition: color .15s ease, background-color .15s ease;
+}
+
+.shop-edit__link:hover,
+.shop-edit__link:focus-visible {
+    color: var(--color-title-red);
+    text-decoration: none;
+    outline: var(--outline-highlight);
+}
+
+body.dark-mode .shop-edit__link {
+    color: var(--color-text-white);
+}
+
+body.dark-mode .shop-edit__link:hover,
+body.dark-mode .shop-edit__link:focus-visible {
+    color: var(--color-title-red);
+    outline: var(--outline-highlight);
+}
+
+
+/* =========================================================
+   2. FORMULAIRE D'ÉDITION
+   ========================================================= */
+.shop-edit__form {
+    max-width: 56.25rem;
+    margin: 0 auto;
+    padding: 0 var(--spacing-xl);
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-xl);
+}
+
+
+
+/* Titre H1 spécifique à la page d'édition */
+.shop-edit__title {
+    text-align: center;
+    color: var(--color-title-red);
+    padding: 0 var(--spacing-xxl) var(--spacing-xxl);
+}
+
+/* Groupe de champs */
+
+.shop-edit__form > .site-form-field {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-xs);
+}
+
+/* Labels */
+.shop-edit__form .shop-edit__label {
+    color: var(--color-text-black);
+    font-weight: var(--font-medium);
+}
+
+/* Champs */
+
+
+
+/* Styles au survol et au focus */
+.shop-edit__form input:not([type="checkbox"]):hover,
+.shop-edit__form select:hover,
+.shop-edit__form textarea:hover,
+.shop-edit__form input:not([type="checkbox"]):focus,
+.shop-edit__form select:focus,
+.shop-edit__form textarea:focus {
+    border-color: var(--color-title-red);
+    box-shadow: inset 0 0 0 2px var(--color-title-red);
+    outline: none;
+}
+
+.shop-edit__form textarea {
+    resize: vertical;
+    min-height: 8rem;
+    line-height: var(--text-body-base-line);
+}
+
+.shop-edit__form input#name,
+.shop-edit__form input#street-address,
+.shop-edit__form textarea#description {
+    min-height: 2.75rem;
+    background-color: #ffffff;
+}
+
+/*Focus clavier ET clic souris : contour rouge (pas de bleu) */
+.shop-edit__form input:not([type="checkbox"]):focus,
+.shop-edit__form select:focus,
+.shop-edit__form textarea:focus {
+    outline: var(--outline-highlight);
+    border-color: var(--color-title-red);
+}
+
+/* Messages d'erreur */
+.shop-edit__form p {
+    color: var(--color-title-red);
+    font-size: var(--text-body-xs);
+    font-weight: var(--font-bold);
+    margin: 0;
+}
+
+/* Liste d'erreurs globales */
+.shop-edit__form > ul {
+    list-style: none;
+    padding: var(--spacing-md) var(--spacing-lg);
+    border: 2px solid var(--color-title-red);
+    border-radius: var(--border-radius-xs);
+    background-color: #ffe3e9;
+    color: var(--color-title-red);
+    font-weight: var(--font-medium);
+}
+
+/* =========================================================
+   3. FIELDSET — légende À L'EXTÉRIEUR du cadre
+   ========================================================= */
+.shop-edit__form fieldset {
+    position: relative;
+    margin-top: var(--spacing-xxl);
+    padding: var(--spacing-xl) var(--spacing-xxxl);
+    border: var(--border-default);
+    border-radius: var(--border-radius-xxl);
+    background-color: var(--color-background-brown);
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-lg);
+    margin-left: 0;
+    margin-right: 0;
+    margin-bottom: 0;
+}
+
+.shop-edit__form fieldset legend {
+    position: absolute;
+    top: calc(-1 * var(--spacing-xxxl));
+    left: 0;
+    padding: 0;
+    margin: 0;
+    background: transparent;
+    border: none;
+    font-family: var(--font-primary);
+    font-size: var(--text-h3-size);
+    line-height: var(--text-h3-line);
+    color: var(--color-title-red);
+}
+
+/* Groupes d'images : mêmes espacements pour chaque image */
+.shop-edit__form fieldset:not(.shop-edit__categories) > div {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+}
+
+/* Espacement constant entre les groupes Image 1, 2 et 3 */
+.shop-edit__form fieldset:not(.shop-edit__categories) > div + div {
+    margin-top: var(--spacing-xl);
+}
+
+/* Espacement contrôlé entre les titres, labels et champs */
+.shop-edit__form fieldset:not(.shop-edit__categories) > div > h2 {
+    margin: 0 0 var(--spacing-sm);
+}
+
+.shop-edit__form fieldset:not(.shop-edit__categories) > div > label {
+    margin: 0 0 var(--spacing-sm);
+}
+
+.shop-edit__form fieldset:not(.shop-edit__categories) > div > input {
+    margin: 0 0 var(--spacing-md);
+}
+
+.shop-edit__form fieldset:not(.shop-edit__categories) > div > input:last-child {
+    margin-bottom: 0;
+}
+
+/* Titres internes */
+.shop-edit__form fieldset h2 {
+    font-family: var(--font-secondary);
+    font-weight: var(--font-bold);
+    font-size: var(--text-nav-size);
+    color: var(--color-text-black);
+}
+
+/* =========================================================
+   4. BOUTONS +/- FUSIONNÉS AVEC LE FIELDSET IMAGES
+   Le form parent a un `gap`, on annule ce gap
+   avec une marge négative pour souder les deux blocs.
+   ========================================================= */
+
+/* 1. Le fieldset Images : pas de bordure en bas, pas de coins
+      arrondis en bas, pas de padding en bas. */
+.shop-edit__form fieldset:nth-of-type(1) {
+    border-bottom: none;
+    border-bottom-left-radius: 0;
+    border-bottom-right-radius: 0;
+    padding-bottom: 0;
+    margin-bottom: 0;
+}
+
+/* 2. Le conteneur des boutons : on annule le gap du parent
+      avec margin-top négatif, et on prolonge le fieldset. */
+.shop-edit__form fieldset:nth-of-type(1) + div {
+    background-color: var(--color-background-brown);
+    border: var(--border-default);
+    border-top: none;
+    border-bottom-left-radius: var(--border-radius-xxl);
+    border-bottom-right-radius: var(--border-radius-xxl);
+
+    padding: var(--spacing-md) var(--spacing-xxxl) 4rem;
+
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: flex-start;
+    gap: 18rem;
+
+    /* LES DEUX LIGNES QUI RÈGLENT LE PROBLÈME */
+    margin-top: calc(-1 * var(--spacing-xl));  /* annule le gap du form */
+    margin-bottom: 0;
+
+    width: 100%;
+    box-sizing: border-box;
+    position: relative;
+}
+
+/* 3. Boutons ronds. */
+.shop-edit__form fieldset:nth-of-type(1) + div button {
+    position: relative;
+    width: 2.5rem;
+    height: 2.5rem;
+    border: var(--border-default);
+    border-radius: 50%;
+    background: var(--color-text-white);
+    font-size: 1.25rem;
+    font-weight: var(--font-bold);
+    line-height: 1;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    margin: 0;
+    flex: 0 0 auto;
+}
+
+.shop-edit__form fieldset:nth-of-type(1) + div button:hover:not(:disabled) {
+    background: var(--color-btn-green);
+    border-color: var(--color-title-red);
+    outline: var(--outline-highlight);
+}
+
+.shop-edit__form fieldset:nth-of-type(1) + div button:disabled {
+    opacity: .4;
+    cursor: not-allowed;
+}
+
+/* 4. Libellés sous chaque bouton. */
+.shop-edit__form fieldset:nth-of-type(1) + div button::after {
+    position: absolute;
+    top: calc(100% + 1rem);
+    left: 50%;
+    transform: translateX(-50%);
+    width: 5.625rem;
+    max-width: 5.625rem;
+    white-space: normal;
+    text-align: center;
+    font-family: var(--font-secondary);
+    font-size: 0.75rem;
+    font-weight: var(--font-medium);
+    line-height: 1.2;
+    color: var(--color-text-black);
+    pointer-events: none;
+}
+
+.shop-edit__form fieldset:nth-of-type(1) + div button.bouton-plus::after {
+    content: "Ajouter une photo";
+}
+
+.shop-edit__form fieldset:nth-of-type(1) + div button.bouton-moins::after {
+    content: "Retirer une photo";
+}
+
+
+.shop-edit__form div:has(> button.bouton-plus) {
+    background-color: var(--color-background-brown);
+    border: var(--border-default);
+    border-top: none;
+    border-bottom-left-radius: var(--border-radius-xxl);
+    border-bottom-right-radius: var(--border-radius-xxl);
+    padding: var(--spacing-md) var(--spacing-xxxl) 4rem;
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    gap: var(--spacing-xxxl);
+    margin-top: calc(-1 * var(--spacing-xl));
+    margin-bottom: 0;
+}
+
+/* =========================================================
+   5. FIELDSET CATÉGORIES — checkboxes en pastilles
+   ========================================================= */
+.shop-edit__categories {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+}
+
+.shop-edit__categories legend {
+    width: 100%;
+    margin-bottom: var(--spacing-sm);
+}
+
+.shop-edit__categories > div {
+    display: inline-flex;
+    align-items: center;
+    margin: 0 var(--spacing-sm) var(--spacing-sm) 0;
+}
+
+.shop-edit__categories input[type="checkbox"] {
+    position: absolute;
+    opacity: 0;
+    width: 0;
+    height: 0;
+}
+
+.shop-edit__categories label {
+    display: inline-block;
+    padding: var(--spacing-sm) var(--spacing-md);
+    border: var(--border-default);
+    border-radius: 999px;
+    font-family: var(--font-secondary);
+    font-size: var(--text-btn-size);
+    background-color: var(--color-text-white);
+    color: var(--color-text-black);
+    cursor: pointer;
+    margin: 0;
+}
+
+.shop-edit__categories label:hover {
+    background-color: var(--color-btn-green);
+    border-color: var(--color-title-red);
+    outline: var(--outline-highlight);
+}
+
+.shop-edit__categories input[type="checkbox"]:checked + label {
+    background-color: var(--color-btn-green);
+    border-color: var(--color-icons-greenDark);
+    font-weight: var(--font-bold);
+}
+
+/* =========================================================
+   6. BOUTON DE SOUMISSION DU FORMULAIRE
+   ========================================================= */
+.shop-edit__submit {
+    align-self: center;
+    transition: background-color .15s ease, color .15s ease;
+}
+
+.shop-edit__submit:hover {
+    background-color: var(--color-hoverbtn-brown);
+    /*border-color: var(--color-icons-greenDark);*/
+    border-color: var(--color-title-red);
+    outline: var(--outline-highlight);
+}
+
+/* =========================================================
+   7. SECTION SUPPRESSION
+   Largeur alignée sur le contenu du formulaire (fieldsets).
+   Espace avant le footer.
+   ========================================================= */
+.shop-edit__delete {
+    width: calc(100% - 2 * var(--spacing-xl));
+    max-width: calc(56.25rem - 2 * var(--spacing-xl));
+    margin-left: auto;
+    margin-right: auto;
+    margin-top: var(--spacing-xxxl);
+    margin-bottom: var(--spacing-xxxl);
+
+    border: 2px solid var(--color-title-red);
+    border-radius: var(--border-radius-xxl);
+    padding: var(--spacing-xl) var(--spacing-xxl);
+    background-color: #fff;
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-md);
+    box-sizing: border-box;
+}
+
+.shop-edit__delete-title {
+    color: var(--color-title-red);
+    font-size: var(--text-h3-size);
+    line-height: var(--text-h3-line);
+    font-family: var(--font-primary);
+}
+
+.shop-edit__delete-text {
+    font-size: var(--text-btn-size);
+    line-height: var(--text-body-base-line);
+}
+
+.shop-edit__delete form {
+    align-self: flex-start;
+}
+
+.shop-edit__delete-button {
+    border-radius: 999px;
+    border-color: var(--color-title-red);
+    font-weight: var(--font-medium);
+    transition: background-color .15s ease;
+}
+
+.shop-edit__delete-button:hover,
+.shop-edit__delete-button:focus-visible {
+    background-color: var(--color-background-white);
+    color: var(--color-title-red);
+    border-color: var(--color-title-red);
+}
+
+/* =========================================================
+   8. MODE SOMBRE
+   ========================================================= */
+body.dark-mode .shop-edit__form label {
+    color: var(--color-text-white);
+}
+
+body.dark-mode .shop-edit__form input:not([type="checkbox"]),
+body.dark-mode .shop-edit__form select,
+body.dark-mode .shop-edit__form textarea {
+    background-color: var(--color-text-white);
+    color: var(--color-text-black);
+}
+
+body.dark-mode .shop-edit__form fieldset {
+    background-color: var(--color-background-brown);
+    border-color: var(--color-text-black);
+}
+
+body.dark-mode .shop-edit__form fieldset label,
+body.dark-mode .shop-edit__form fieldset h2,
+body.dark-mode .shop-edit__form fieldset h3 {
+    color: var(--color-text-black);
+}
+
+body.dark-mode .shop-edit__form fieldset legend {
+    color: var(--color-text-white);
+}
+
+body.dark-mode .shop-edit__delete {
+    background-color: #2a1414;
+    border-color: var(--color-title-red);
+}
+
+body.dark-mode .shop-edit__delete-title,
+body.dark-mode .shop-edit__delete-text {
+    color: var(--color-text-white);
+}
+/* --- Mode sombre : texte BLANC par défaut, ROUGE au survol --- */
+body.dark-mode form[action*="/favorites"] button {
+    color: var(--color-text-white);
+    border-color: var(--color-text-white);
+    background: transparent;
+}
+
+body.dark-mode form[action*="/favorites"] button:hover,
+body.dark-mode form[action*="/favorites"] button:focus-visible {
+    color: var(--color-title-red);
+    border-color: var(--color-title-red);
+}
+
+@media (max-width: 600px) {
+    .shop-edit__form {
+        padding: var(--spacing-lg) var(--spacing-md);
+        gap: var(--spacing-lg);
+    }
+
+    .shop-edit__form fieldset {
+        margin-top: 2.5rem;
+        padding: var(--spacing-lg);
+        border-radius: var(--border-radius-xs);
+    }
+
+    .shop-edit__form fieldset legend {
+        top: calc(-1 * var(--text-h2-line));
+        font-size: var(--text-h2-size);
+        line-height: var(--text-h2-line);
+    }
+
+    .shop-edit__submit {
+        width: 100%;
+        align-self: stretch;
+    }
+
+    .shop-edit__delete {
+        width: calc(100% - 2 * var(--spacing-md));
+        max-width: none;
+        margin-top: var(--spacing-xl);
+        margin-bottom: var(--spacing-xl);
+        border-radius: var(--border-radius-xs);
+        padding: var(--spacing-lg);
+    }
+
+    .shop-edit__delete form {
+        align-self: stretch;
+    }
+
+    .shop-edit__delete-button {
+        width: 100%;
+    }
+
+    .shop-edit__form fieldset:nth-of-type(1) + div {
+        padding: var(--spacing-md) var(--spacing-lg)
+        calc(var(--spacing-xxl) + 2rem);
+        /* Écart large entre les deux boutons pour que les libellés
+           ne se chevauchent pas */
+        gap: var(--spacing-xxxl);
+        border-bottom-left-radius: var(--border-radius-xs);
+        border-bottom-right-radius: var(--border-radius-xs);
+        margin-top: calc(-1 * var(--spacing-lg));
+        overflow: hidden;
+    }
+
+    /* Libellés courts en mobile pour rester sous chaque bouton */
+    .shop-edit__form fieldset:nth-of-type(1) + div button::after {
+        top: calc(100% + .75rem);
+        font-size: 0.6875rem;
+        white-space: nowrap;
+        width: auto;
+        max-width: none;
+        text-align: center;
+        left: 50%;
+        transform: translateX(-50%);
+    }
+
+    .shop-edit__form fieldset:nth-of-type(1) + div button.bouton-plus::after {
+        content: "Ajouter";
+    }
+
+    .shop-edit__form fieldset:nth-of-type(1) + div button.bouton-moins::after {
+        content: "Retirer";
+    }
+}
+
+
+/* =========================================================
+   BOUTON « AJOUTER / RETIRER DES FAVORIS »
+   ========================================================= */
+
+/* --- Mode clair : texte noir, rouge au survol --- */
+form[action*="/favorites"] button {
+    color: var(--color-text-black);
+    background: transparent;
+    font-family: var(--font-secondary);
+    font-size: var(--text-btn-size);
+    font-weight: var(--font-medium);
+    cursor: pointer;
+    transition: color .15s ease, border-color .15s ease, background-color .15s ease;
+}
+
+form[action*="/favorites"] button:hover,
+form[action*="/favorites"] button:focus-visible {
+    color: var(--color-text-black);
+    border-color: var(--color-title-red);
+}
+.shop-edit__form fieldset.shop-edit__categories {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+}
+
+.shop-edit__form .image-preview {
+    margin-top: 0;
+    margin-bottom: var(--spacing-md);
+}
+
+.shop-edit__form fieldset.shop-edit__categories {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: flex-start;
+    align-content: flex-start;
+    align-items: center;
+    gap: var(--spacing-md);
+}
+
+.shop-edit__form fieldset.shop-edit__categories > div {
+    display: inline-flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 0;
+    margin: 0;
+}
+
+/* Titre Images sur la page Edit */
+.shop-edit__images-title {
+    margin: 0 0 calc(-1 * var(--spacing-xl));
+    font-family: var(--font-primary);
+    font-size: var(--text-h3-size);
+    line-height: var(--text-h3-line);
+    color: var(--color-title-red);
+}
+
+.shop-edit__images-title + fieldset {
+    margin-top: 0;
+}

@@ -1,0 +1,72 @@
+.auth-page.grid {
+    padding-top: 0;
+}
+
+.auth-page__card {
+    grid-column: 5 / span 4;
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-md);
+}
+
+.auth-page__title {
+    display: flex;
+    justify-content: center;
+    text-align: center;
+    margin-bottom: var(--spacing-md);
+    white-space: nowrap;
+}
+
+.auth-page__password {
+    display: flex;
+    flex-direction: column;
+}
+
+.auth-page__toggle {
+    margin-top: var(--spacing-sm);
+    align-self: flex-start;
+    width: var(--size-icon-button);
+    height: var(--size-icon-button);
+    padding: 0;
+    border: var(--border-default);
+    border-radius: var(--border-radius-pill);
+    background-color: var(--color-btn-green);
+    background-image: url("../images/closedeye.svg");
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: var(--size-icon);
+    cursor: pointer;
+}
+
+.auth-page__toggle[aria-pressed="true"] {
+    background-image: url("../images/openeye.svg");
+}
+
+.auth-page__toggle:hover {
+    background-color: var(--color-hoverbtn-brown);
+    border-color: var(--color-title-red);
+    outline: var(--outline-highlight);
+}
+
+.auth-page__button {
+    width: 100%;
+}
+
+.auth-page__text {
+    font-size: var(--text-btn-size);
+    text-align: center;
+}
+
+.auth-page__link {
+    color: var(--color-title-red);
+}
+
+.auth-page__link:hover {
+    font-weight: var(--font-bold);
+}
+
+@media (max-width: 1024px) {
+    .auth-page__card {
+        grid-column: 1 / -1;
+    }
+}

@@ -1,0 +1,41 @@
+/* ===== FAVORIS ET APERÇU DES IMAGES ===== */
+.favorite-message {
+    margin-top: var(--spacing-sm);
+    font-weight: var(--font-bold);
+}
+
+.image-preview {
+    margin-top: var(--spacing-sm);
+}
+
+.image-preview img {
+    display: block;
+    width: 100%;
+    max-width: 25rem;
+    max-height: 18rem;
+    border-radius: var(--border-radius-xs);
+    object-fit: cover;
+}
+
+.image-preview p {
+    color: var(--color-title-red);
+}
+
+.favorite-form button {
+    color: var(--color-text-black);
+    border: var(--border-default);
+    border-radius: 999px;
+    padding: var(--spacing-xs) var(--spacing-md);
+    background-color: var(--color-btn-green);
+    font-family: var(--font-secondary);
+    font-size: var(--text-body-xs);
+    line-height: var(--text-btn-line);
+    font-weight: var(--font-bold);
+    cursor: pointer;
+}
+
+.favorite-form button:hover {
+    color: var(--color-text-white);
+    border-color: var(--color-title-red);
+    background-color: var(--color-title-red);
+}
