@@ -36,6 +36,26 @@ class Route {
 
         foreach(self::$routes as $route){
 
+            if ($route['url'] == '/shops/{id}' && $method == 'GET'
+                && $route['method'] == 'GET') {
+
+                $pattern = '#^' . preg_quote(BASE, '#') . '/shops/([0-9]+)$#';
+
+                if (preg_match($pattern, $urlPath, $matches)) {
+
+                    $controllerSegments = explode('@', $route['controller']);
+
+                    $controllerName = 'App\\Controllers\\'.$controllerSegments[0];
+                    $methodName = $controllerSegments[1];
+
+                    $controllerInstance = new $controllerName();
+
+                    $controllerInstance->$methodName(['id' => $matches[1]]);
+
+                    return;
+                }
+            }
+
         //echo BASE.$route['url'] ."==". $urlPath."<br>";
 
             if(BASE.$route['url'] == $urlPath && $route['method'] == $method){
@@ -78,4 +98,3 @@ class Route {
 }
 
 ?>
-

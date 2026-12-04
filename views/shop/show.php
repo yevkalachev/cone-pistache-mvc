@@ -1,0 +1,113 @@
+{{ include('layouts/header.php', {title: shop.name}) }}
+
+<div class="shop-detail">
+    <article class="shop-detail__body grid">
+
+        <header class="shop-detail__header">
+            <h1 class="shop-detail__title">
+                {{ shop.name }}
+            </h1>
+        </header>
+
+        <section class="shop-detail__section shop-detail__section--address">
+            <h2 class="shop-detail__heading">Adresse</h2>
+
+            <p>
+                {{ shop.address }}<br>
+                {{ shop.city }}, {{ shop.province }}
+            </p>
+        </section>
+
+        {% if images %}
+        <section class="shop-detail__section shop-detail__section--photos">
+            <h2 class="shop-detail__heading">Photos</h2>
+
+            <ul class="shop-photos">
+                {% for image in images %}
+                <li>
+                    <figure class="shop-detail__figure">
+                        <img
+                                class="shop-detail__image"
+                                src="{{ image.image_url }}"
+                                alt="{{ shop.name }}"
+                                loading="lazy"
+                        >
+                        <figcaption class="shop-detail__caption">
+                            {{ shop.name }}
+                        </figcaption>
+                    </figure>
+                </li>
+                {% endfor %}
+            </ul>
+        </section>
+        {% endif %}
+
+        {% if shop.description %}
+        <section class="shop-detail__section shop-detail__section--description">
+            <h2 class="shop-detail__heading">Description</h2>
+
+            <p class="shop-detail__description">
+                {{ shop.description }}
+            </p>
+        </section>
+        {% endif %}
+
+    </article>
+</div>
+
+<section class="review-list grid">
+
+    <h2 class="review-list__title">Avis</h2>
+
+    {% if reviews %}
+
+    <p class="review-list__average">
+        Note moyenne : {{ shop.average_rating|number_format(1) }}/5
+    </p>
+
+    <ol class="review-list__items">
+
+        {% for review in reviews %}
+        <li class="review-list__item">
+            <article class="review-card">
+
+                <header class="review-card__header">
+
+                    <p class="review-card__author">
+                        {{ review.first_name }} {{ review.last_name }}
+                    </p>
+
+                    <p class="review-card__rating">
+                        {{ review.rating }}/5
+                    </p>
+
+                    <time
+                            class="review-card__date"
+                            datetime="{{ review.created_at|date('Y-m-d') }}"
+                    >
+                        {{ review.created_at|date('d/m/Y') }}
+                    </time>
+
+                </header>
+
+                <p class="review-card__text">
+                    {{ review.comment }}
+                </p>
+
+            </article>
+        </li>
+        {% endfor %}
+
+    </ol>
+
+    {% else %}
+
+    <p class="review-list__empty">
+        Aucun avis pour le moment.
+    </p>
+
+    {% endif %}
+
+</section>
+
+{{ include('layouts/footer.php') }}

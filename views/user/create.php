@@ -1,34 +1,81 @@
-{{ include('layouts/header.php', {'title': 'New User'})}}
+{{ include('layouts/header.php', {'title': 'Créer un compte'}) }}
 
-<form method="post">
-    {% if errors is defined %}
-    <div class="error">
-        <ul>
-            {% for error in errors %}
-            <li>{{ error }}</li>
-            {% endfor %}
-        </ul>
-    </div>
-    {% endif %}
-    <h2>Registartion</h2>
-    <label>Name
-        <input type="text" name="name" value="{{user.name}}">
-    </label>
-    <label>Username
-        <input type="email" name="username" placeholder="Use your email" value="{{user.username}}">
-    </label>
-    <label>Password
-        <input type="password" name="password">
-    </label>
-    <label>Privilege
-       <select name="privilege_id">
-            <option value="">Select privilege</option>
-            {% for privilege in privileges %}
-            <option value="{{privilege.id}}" {% if privilege.id == user.privilege_id %}selected{% endif %}>{{privilege.privilege}}</option>
-            {% endfor %}
-       </select>
-    </label>
-    <input type="submit" class="btn" value="Save">
-</form>
+<div class="auth-page grid">
 
-{{ include('layouts/footer.php')}}
+    <form class="auth-page__card" method="post" action="{{ BASE }}/user/create">
+
+        <h1 class="auth-page__title">Créer un compte</h1>
+
+        {% if errors is defined %}
+        <div class="site-form-errors">
+            <ul>
+                {% for error in errors %}
+                <li>{{ error }}</li>
+                {% endfor %}
+            </ul>
+        </div>
+        {% endif %}
+
+        <div class="site-form-field">
+            <label class="site-form-label" for="first_name">
+                Prénom
+            </label>
+            <input class="site-form-input"
+                   type="text"
+                   id="first_name"
+                   name="first_name"
+                   value="{{ user.first_name }}"
+                   required>
+        </div>
+
+        <div class="site-form-field">
+            <label class="site-form-label" for="last_name">
+                Nom
+            </label>
+            <input class="site-form-input"
+                   type="text"
+                   id="last_name"
+                   name="last_name"
+                   value="{{ user.last_name }}"
+                   required>
+        </div>
+
+        <div class="site-form-field">
+            <label class="site-form-label" for="email">
+                Courriel
+            </label>
+            <input class="site-form-input"
+                   type="email"
+                   id="email"
+                   name="email"
+                   value="{{ user.email }}"
+                   required>
+        </div>
+
+        <div class="site-form-field">
+            <label class="site-form-label" for="password">
+                Mot de passe
+            </label>
+            <input class="site-form-input"
+                   type="password"
+                   id="password"
+                   name="password"
+                   required>
+        </div>
+
+        <button type="submit" class="site-button auth-page__button">
+            Créer un compte
+        </button>
+
+        <p class="auth-page__text">
+            Vous avez déjà un compte ?
+            <a class="auth-page__link" href="{{ BASE }}/login">
+                Se connecter
+            </a>
+        </p>
+
+    </form>
+
+</div>
+
+{{ include('layouts/footer.php') }}

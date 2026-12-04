@@ -35,4 +35,65 @@ class Shop extends CRUD{
 
         return $stmt->fetchAll(\PDO::FETCH_ASSOC);
     }
+    public function selectDetail(int $id){
+
+        $sql = "SELECT shops.*,
+                   cities.name AS city,
+                   provinces.name AS province,
+                   (SELECT AVG(reviews.rating)
+                    FROM reviews
+                    WHERE reviews.shop_id = shops.id)
+                   AS average_rating
+
+            FROM shops
+
+            INNER JOIN cities
+                ON shops.city_id = cities.id
+
+            INNER JOIN provinces
+                ON cities.province_id = provinces.id
+
+            WHERE shops.id = :id";
+
+        $stmt = $this->prepare($sql);
+        $stmt->bindValue(':id', $id, \PDO::PARAM_INT);
+        $stmt->execute();
+
+        return $stmt->fetch(\PDO::FETCH_ASSOC);
+            }
+    public function selectImages(int $id): array{
+
+        $sql = "SELECT *
+            FROM shop_images
+            WHERE shop_id = :id
+            ORDER BY position";
+
+        $stmt = $this->prepare($sql);
+        $stmt->bindValue(':id', $id, \PDO::PARAM_INT);
+        $stmt->execute();
+
+        return $stmt->fetchAll(\PDO::FETCH_ASSOC);
+    }
+    public function selectReviews(int $id): array{
+
+        $sql = "SELECT reviews.*,
+                   users.first_name,
+                   users.last_name
+
+            FROM reviews
+
+            INNER JOIN users
+                ON reviews.user_id = users.id
+
+            WHERE reviews.shop_id = :id
+
+            ORDER BY reviews.created_at DESC";
+
+        $stmt = $this->prepare($sql);
+        $stmt->bindValue(':id', $id, \PDO::PARAM_INT);
+        $stmt->execute();
+
+        return $stmt->fetchAll(\PDO::FETCH_ASSOC);
+    }
+
 }

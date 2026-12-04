@@ -20,11 +20,14 @@ Route::post('/client/delete', 'ClientController@delete');
 
 Route::get('/user/create', 'UserController@create');
 Route::post('/user/create', 'UserController@store');
+Route::get('/register', 'UserController@create');
 
 Route::get('/login', 'AuthController@create');
 Route::post('/login', 'AuthController@store');
-Route::get('/logout', 'AuthController@delete');
+Route::post('/logout', 'AuthController@delete');
 
 Route::get('/api/stores', 'ApiController@stores');
+
+Route::get('/shops/{id}', 'ShopController@show');
 
 Route::dispatch();

@@ -1,4 +1,3 @@
-
 /**
  * Initialise la fonctionnalité du mode sombre.
  *
@@ -19,6 +18,13 @@ function main() {
     item.append(button);
 
     navList.append(item);
+
+    const savedTheme = localStorage.getItem('theme');
+
+    if (savedTheme === 'dark') {
+        document.body.classList.add(darkModeClass);
+        button.setAttribute("aria-label", "Mode clair");
+    }
 
     button.addEventListener("click", () => {
         toggleDarkMode(button, darkModeClass);
@@ -59,6 +65,11 @@ function createDarkModeButton(buttonClass) {
 function toggleDarkMode(button, darkModeClass) {
     const darkModeEnabled =
         document.body.classList.toggle(darkModeClass);
+
+    localStorage.setItem(
+        'theme',
+        darkModeEnabled ? 'dark' : 'light'
+    );
 
     button.setAttribute(
         "aria-label",
