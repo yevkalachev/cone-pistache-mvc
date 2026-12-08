@@ -3,6 +3,8 @@
 namespace App\Controllers;
 
 use App\Models\Shop;
+use App\Models\City;
+use App\Models\Province;
 use App\Providers\View;
 use App\Providers\Auth;
 
@@ -64,25 +66,38 @@ class ShopController {
     }
 
     public function create(){
+
         Auth::privilege('owner');
 
-        return View::render('shop/create');
-    }
+        $provinceModel = new Province;
+        $cityModel = new City;
 
+        $provinces = $provinceModel->select('name');
+        $cities = $cityModel->select('name');
+
+        return View::render('shop/create', [
+            'provinces' => $provinces,
+            'cities' => $cities
+        ]);
+    }
     public function store(array $data){
-        Auth::privilege('owner');
-    }
 
-    public function edit(array $data = []){
         Auth::privilege('owner');
-    }
 
-    public function update(array $data, array $params = []){
-        Auth::privilege('owner');
-    }
+        $cityModel = new City;
 
-    public function delete(array $data, array $params = []){
-        Auth::privilege('owner');
-    }
+        $cityId = (int) ($data['city_id'] ?? 0);
+        $provinceId = (int) ($data['province_id'] ?? 0);
 
+        if (!$cityModel->belongsToProvince($cityId, $provinceId)) {
+
+            http_response_code(422);
+
+            echo "La ville sélectionnée ne correspond pas à la province.";
+
+            return;
+        }
+
+        echo "La province et la ville correspondent.";
+    }
 }

@@ -59,7 +59,15 @@
                         class="site-form-input"
                         name="province_id"
                         required>
+
                     <option value="">Choisir une province</option>
+
+                    {% for province in provinces %}
+                    <option value="{{ province.id }}">
+                        {{ province.name }}
+                    </option>
+                    {% endfor %}
+
                 </select>
             </div>
 
@@ -72,7 +80,15 @@
                         class="site-form-input"
                         name="city_id"
                         required>
+
                     <option value="">Choisir une ville</option>
+
+                    {% for city in cities %}
+                    <option value="{{ city.id }}">
+                        {{ city.name }}
+                    </option>
+                    {% endfor %}
+
                 </select>
             </div>
 
