@@ -4,6 +4,7 @@ namespace App\Controllers;
 
 use App\Models\Shop;
 use App\Providers\View;
+use App\Providers\Auth;
 
 class ShopController {
 
@@ -31,4 +32,29 @@ class ShopController {
             'reviews' => $reviews
         ]);
     }
+
+    public function owned(){
+        Auth::privilege('owner');
+    }
+
+    public function create(){
+        Auth::privilege('owner');
+    }
+
+    public function store(array $data){
+        Auth::privilege('owner');
+    }
+
+    public function edit(array $data = []){
+        Auth::privilege('owner');
+    }
+
+    public function update(array $data, array $params = []){
+        Auth::privilege('owner');
+    }
+
+    public function delete(array $data, array $params = []){
+        Auth::privilege('owner');
+    }
+
 }

@@ -1,15 +1,13 @@
 <?php
-// require_once 'routes/Route.php';
-// require_once 'controllers/HomeController.php';
+
 use App\Routes\Route;
 use App\Controllers\HomeController;
 use App\Controllers\UserController;
 
 Route::get('/', 'HomeController@index');
-// Route::get('/home/abc/about', 'HomeController@index');
 Route::get('/home', 'HomeController@index');
-// Route::get('/vistez-cette-page', 'HomeController@abc');
 
+// Anciennes routes clients désactivées
 //Route::get('/clients', 'ClientController@index');
 //Route::get('/client/show', 'ClientController@show');
 //Route::get('/client/create', 'ClientController@create');
@@ -18,16 +16,31 @@ Route::get('/home', 'HomeController@index');
 //Route::post('/client/edit', 'ClientController@update');
 //Route::post('/client/delete', 'ClientController@delete');
 
+// Inscription
 Route::get('/user/create', 'UserController@create');
 Route::post('/user/create', 'UserController@store');
 Route::get('/register', 'UserController@create');
 
+// Authentification
 Route::get('/login', 'AuthController@create');
 Route::post('/login', 'AuthController@store');
 Route::post('/logout', 'AuthController@delete');
 
+// API
 Route::get('/api/stores', 'ApiController@stores');
 
+// Gestion des crèmeries
+Route::get('/shops/owned', 'ShopController@owned');
+
+Route::get('/shops/create', 'ShopController@create');
+Route::post('/shops/create', 'ShopController@store');
+
+Route::get('/shops/edit/{id}', 'ShopController@edit');
+Route::post('/shops/edit/{id}', 'ShopController@update');
+
+Route::post('/shops/delete/{id}', 'ShopController@delete');
+
+// Consultation publique
 Route::get('/shops/{id}', 'ShopController@show');
 
 Route::dispatch();
