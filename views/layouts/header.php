@@ -36,6 +36,7 @@
                 <a href="{{ base }}/shops/favorites" class="nav-list__link">Mes favoris</a>
             </li>
 
+            {% if session.user_role == 'owner' %}
             <li class="nav-list__item">
                 <a href="{{ base }}/shops/create" class="nav-list__link">Ajouter une crèmerie</a>
             </li>
@@ -43,6 +44,7 @@
             <li class="nav-list__item">
                 <a href="{{ base }}/shops/owned" class="nav-list__link">Mes crèmeries</a>
             </li>
+            {% endif %}
 
             <li class="nav-list__item">
                 <a href="{{ base }}/user" class="nav-list__link">Compte</a>
