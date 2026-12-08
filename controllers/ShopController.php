@@ -65,6 +65,8 @@ class ShopController {
 
     public function create(){
         Auth::privilege('owner');
+
+        return View::render('shop/create');
     }
 
     public function store(array $data){
