@@ -6,6 +6,15 @@ class Shop extends CRUD{
     protected $table = 'shops';
     protected $primaryKey = 'id';
 
+    protected $fillable = [
+        'name',
+        'description',
+        'address',
+        'postal_code',
+        'owner_id',
+        'city_id'
+    ];
+
     public function selectAll(): array{
 
         $sql = "SELECT shops.*,

@@ -84,10 +84,35 @@ class ShopController {
 
         Auth::privilege('owner');
 
-        $cityModel = new City;
+        $name = trim($data['name'] ?? '');
+        $description = trim($data['description'] ?? '');
+        $address = trim($data['address'] ?? '');
+        $postalCode = trim($data['postal_code'] ?? '');
 
         $cityId = (int) ($data['city_id'] ?? 0);
         $provinceId = (int) ($data['province_id'] ?? 0);
+
+        if ($name === '' || $address === '') {
+
+            http_response_code(422);
+
+            echo "Le nom et l'adresse sont obligatoires.";
+
+            return;
+        }
+
+        if (mb_strlen($name) > 200 ||
+            mb_strlen($address) > 100 ||
+            mb_strlen($postalCode) > 15) {
+
+            http_response_code(422);
+
+            echo "Un champ dépasse la longueur autorisée.";
+
+            return;
+        }
+
+        $cityModel = new City;
 
         if (!$cityModel->belongsToProvince($cityId, $provinceId)) {
 
@@ -98,6 +123,28 @@ class ShopController {
             return;
         }
 
-        echo "La province et la ville correspondent.";
+        $shopModel = new Shop;
+
+        $newShop = [
+            'name' => $name,
+            'description' => $description,
+            'address' => $address,
+            'postal_code' => $postalCode,
+            'owner_id' => (int) $_SESSION['user_id'],
+            'city_id' => $cityId
+        ];
+
+        $shopId = $shopModel->insert($newShop);
+
+        if ($shopId) {
+
+            header('Location: ' . BASE . '/shops/owned');
+
+            exit;
+        }
+
+        http_response_code(500);
+
+        echo "Impossible d'ajouter la crèmerie.";
     }
 }
