@@ -34,7 +34,33 @@ class ShopController {
     }
 
     public function owned(){
+
         Auth::privilege('owner');
+
+        $ownerId = (int) $_SESSION['user_id'];
+
+        $shopModel = new Shop;
+
+        $shops = $shopModel->selectByOwner($ownerId);
+
+        foreach ($shops as &$shop) {
+
+            $shop['address'] = $shop['address'] . ', ' . $shop['city'];
+
+            $shop['images'] = [
+                [
+                    'image_url' => $shop['image_url']
+                ]
+            ];
+
+            $shop['categories'] = [];
+        }
+
+        unset($shop);
+
+        return View::render('shop/owned', [
+            'shops' => $shops
+        ]);
     }
 
     public function create(){

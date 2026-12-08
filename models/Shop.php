@@ -95,5 +95,37 @@ class Shop extends CRUD{
 
         return $stmt->fetchAll(\PDO::FETCH_ASSOC);
     }
+    public function selectByOwner(int $ownerId): array{
 
+        $sql = "SELECT shops.*,
+               cities.name AS city,
+               provinces.name AS province,
+               shop_images.image_url,
+               (SELECT AVG(reviews.rating)
+                FROM reviews
+                WHERE reviews.shop_id = shops.id)
+               AS average_rating
+
+        FROM shops
+
+        INNER JOIN cities
+            ON shops.city_id = cities.id
+
+        INNER JOIN provinces
+            ON cities.province_id = provinces.id
+
+        LEFT JOIN shop_images
+            ON shops.id = shop_images.shop_id
+            AND shop_images.position = 1
+
+        WHERE shops.owner_id = :owner_id
+
+        ORDER BY shops.name";
+
+        $stmt = $this->prepare($sql);
+        $stmt->bindValue(':owner_id', $ownerId, \PDO::PARAM_INT);
+        $stmt->execute();
+
+        return $stmt->fetchAll(\PDO::FETCH_ASSOC);
+    }
 }
