@@ -13,20 +13,24 @@ class HomeController {
         $city = new City();
         $cities = $city->select();
 
-        $categories = [];
+
 
         $form = [
             'search' => trim($_GET['search'] ?? ''),
             'city_id' => $_GET['city_id'] ?? '',
             'sort' => $_GET['sort'] ?? 'name',
-            'categories' => []
+            'categories' => array_values(
+                array_filter((array) ($_GET['categories'] ?? []), 'is_string')
+            )
         ];
 
-        $shop = new Shop();
-        $shops = $shop->selectAll(
+        $shopModel = new Shop();
+        $categories = $shopModel->selectCategories();
+        $shops = $shopModel->selectAll(
             $form['search'],
             $form['city_id'],
-            $form['sort']
+            $form['sort'],
+            $form['categories']
         );
 
         foreach ($shops as &$shop) {
@@ -39,7 +43,7 @@ class HomeController {
                 ]
             ];
 
-            $shop['categories'] = [];
+            $shop['categories'] = $shopModel->selectCategoriesByShop($shop['id']);
         }
 
         unset($shop);

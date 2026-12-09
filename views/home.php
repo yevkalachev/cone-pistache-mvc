@@ -72,13 +72,13 @@
                 <div class="filter-form__category">
                     <input
                             type="checkbox"
-                            id="category-{{ category.id }}"
+                            id="category-{{ loop.index }}"
                             name="categories[]"
-                            value="{{ category.id }}"
-                            {% if category.id in form.categories|default([]) %}checked{% endif %}
+                            value="{{ category.nom }}"
+                            {% if category.nom in form.categories|default([]) %}checked{% endif %}
                     >
-                    <label for="category-{{ category.id }}">
-                        {{ category.name }}
+                    <label for="category-{{ loop.index }}">
+                        {{ category.nom }}
                     </label>
                 </div>
                 {% endfor %}

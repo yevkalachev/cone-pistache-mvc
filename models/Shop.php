@@ -16,7 +16,7 @@ class Shop extends CRUD{
         'updated_at'
     ];
 
-    public function selectAll($search = '', $city_id = '', $sort = 'name'): array{
+    public function selectAll($search = '', $city_id = '', $sort = 'name', $categories = []): array{
 
         $sql = "SELECT shops.*,
                    cities.name AS city,
@@ -53,6 +53,22 @@ class Shop extends CRUD{
             $sql .= " AND shops.city_id = :city_id";
         }
 
+        if (!empty($categories)) {
+
+            $placeholders = [];
+
+            foreach ($categories as $index => $category) {
+                $placeholders[] = ':category' . $index;
+            }
+
+            $sql .= " AND EXISTS (
+        SELECT 1
+        FROM product
+        WHERE product.shops_id = shops.id
+        AND product.nom IN (" . implode(', ', $placeholders) . ")
+    )";
+        }
+
         switch ($sort) {
 
             case 'rating':
@@ -78,10 +94,42 @@ class Shop extends CRUD{
             $stmt->bindValue(':city_id', $city_id, \PDO::PARAM_INT);
         }
 
+        foreach ($categories as $index => $category) {
+            $stmt->bindValue(':category' . $index, $category);
+        }
+
         $stmt->execute();
 
         return $stmt->fetchAll(\PDO::FETCH_ASSOC);
     }
+
+    public function selectCategories(): array{
+
+        $sql = "SELECT DISTINCT nom
+            FROM product
+            ORDER BY nom ASC";
+
+        $stmt = $this->prepare($sql);
+        $stmt->execute();
+
+        return $stmt->fetchAll(\PDO::FETCH_ASSOC);
+    }
+
+
+    public function selectCategoriesByShop(int $id): array{
+
+        $sql = "SELECT DISTINCT nom
+        FROM product
+        WHERE shops_id = :id
+        ORDER BY nom ASC";
+
+        $stmt = $this->prepare($sql);
+        $stmt->bindValue(':id', $id, \PDO::PARAM_INT);
+        $stmt->execute();
+
+        return $stmt->fetchAll(\PDO::FETCH_COLUMN);
+    }
+
 
     public function selectDetail(int $id){
 
@@ -109,6 +157,7 @@ class Shop extends CRUD{
 
         return $stmt->fetch(\PDO::FETCH_ASSOC);
     }
+
 
 
     public function selectImages(int $id): array{

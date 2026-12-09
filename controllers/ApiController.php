@@ -12,11 +12,16 @@ class ApiController {
         $city_id = $_GET['city_id'] ?? '';
         $sort = $_GET['sort'] ?? 'name';
 
+        $categories = array_values(
+            array_filter((array) ($_GET['categories'] ?? []), 'is_string')
+        );
+
         $shopModel = new Shop();
         $shops = $shopModel->selectAll(
             $search,
             $city_id,
-            $sort
+            $sort,
+            $categories
         );
 
         foreach ($shops as &$shop) {
@@ -33,7 +38,7 @@ class ApiController {
                 'average_rating' => (float) $shop['average_rating'],
                 'description' => $shop['description'],
                 'created_at' => $shop['created_at'],
-                'categories' => [],
+                'categories' => $shopModel->selectCategoriesByShop($shop['id']),
                 'image' => [
                     'url' => $shop['image_url'],
                     'caption' => $shop['name']
