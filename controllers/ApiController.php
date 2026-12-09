@@ -8,8 +8,16 @@ class ApiController {
 
     public function stores() {
 
+        $search = trim($_GET['search'] ?? '');
+        $city_id = $_GET['city_id'] ?? '';
+        $sort = $_GET['sort'] ?? 'name';
+
         $shopModel = new Shop();
-        $shops = $shopModel->selectAll();
+        $shops = $shopModel->selectAll(
+            $search,
+            $city_id,
+            $sort
+        );
 
         foreach ($shops as &$shop) {
 
@@ -34,46 +42,6 @@ class ApiController {
         }
 
         unset($shop);
-
-        $search = trim($_GET['search'] ?? '');
-        $city_id = $_GET['city_id'] ?? '';
-        $sort = $_GET['sort'] ?? 'name';
-
-        // Filtrage par ville
-        if ($city_id != '') {
-            $shops = array_filter($shops, function ($shop) use ($city_id) {
-                return $shop['city_id'] == $city_id;
-            });
-        }
-
-        // Recherche par nom
-        if ($search != '') {
-            $shops = array_filter($shops, function ($shop) use ($search) {
-                return stripos($shop['name'], $search) !== false;
-            });
-        }
-
-        // Tri des crèmeries
-        switch ($sort) {
-
-            case 'rating':
-                usort($shops, function ($a, $b) {
-                    return $b['average_rating'] <=> $a['average_rating'];
-                });
-                break;
-
-            case 'newest':
-                usort($shops, function ($a, $b) {
-                    return strcmp($b['created_at'], $a['created_at']);
-                });
-                break;
-
-            default:
-                usort($shops, function ($a, $b) {
-                    return strcmp($a['name'], $b['name']);
-                });
-                break;
-        }
 
         header('Content-Type: application/json');
 

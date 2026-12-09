@@ -16,40 +16,12 @@ class Shop extends CRUD{
         'updated_at'
     ];
 
-    public function selectAll(): array{
-
-        $sql = "SELECT shops.*,
-                       cities.name AS city,
-                       provinces.name AS province,
-                       shop_images.image_url,
-                       (SELECT AVG(reviews.rating)
-                        FROM reviews
-                        WHERE reviews.shop_id = shops.id)
-                       AS average_rating
-
-                FROM shops
-
-                INNER JOIN cities
-                    ON shops.city_id = cities.id
-
-                INNER JOIN provinces
-                    ON cities.province_id = provinces.id
-
-                LEFT JOIN shop_images
-                    ON shops.id = shop_images.shop_id
-                    AND shop_images.position = 1
-
-                ORDER BY shops.id";
-
-        $stmt = $this->query($sql);
-
-        return $stmt->fetchAll(\PDO::FETCH_ASSOC);
-    }
-    public function selectDetail(int $id){
+    public function selectAll($search = '', $city_id = '', $sort = 'name'): array{
 
         $sql = "SELECT shops.*,
                    cities.name AS city,
                    provinces.name AS province,
+                   shop_images.image_url,
                    (SELECT AVG(reviews.rating)
                     FROM reviews
                     WHERE reviews.shop_id = shops.id)
@@ -59,18 +31,86 @@ class Shop extends CRUD{
 
             INNER JOIN cities
                 ON shops.city_id = cities.id
-
             INNER JOIN provinces
                 ON cities.province_id = provinces.id
 
-            WHERE shops.id = :id";
+            LEFT JOIN shop_images
+                ON shops.id = shop_images.shop_id
+                AND shop_images.position = 1
+
+            WHERE 1 = 1";
+
+        if ($search != '') {
+            $sql .= " AND LOCATE(:search, shops.name) > 0";
+        }
+
+        if ($city_id != '') {
+
+            if (!ctype_digit((string) $city_id)) {
+                return [];
+            }
+
+            $sql .= " AND shops.city_id = :city_id";
+        }
+
+        switch ($sort) {
+
+            case 'rating':
+                $sql .= " ORDER BY average_rating DESC";
+                break;
+
+            case 'newest':
+                $sql .= " ORDER BY shops.created_at DESC";
+                break;
+
+            default:
+                $sql .= " ORDER BY shops.name ASC";
+                break;
+        }
+
+        $stmt = $this->prepare($sql);
+
+        if ($search != '') {
+            $stmt->bindValue(':search', $search);
+        }
+
+        if ($city_id != '') {
+            $stmt->bindValue(':city_id', $city_id, \PDO::PARAM_INT);
+        }
+
+        $stmt->execute();
+
+        return $stmt->fetchAll(\PDO::FETCH_ASSOC);
+    }
+
+    public function selectDetail(int $id){
+
+        $sql = "SELECT shops.*,
+               cities.name AS city,
+               provinces.name AS province,
+               (SELECT AVG(reviews.rating)
+                FROM reviews
+                WHERE reviews.shop_id = shops.id)
+               AS average_rating
+
+        FROM shops
+
+        INNER JOIN cities
+            ON shops.city_id = cities.id
+
+        INNER JOIN provinces
+            ON cities.province_id = provinces.id
+
+        WHERE shops.id = :id";
 
         $stmt = $this->prepare($sql);
         $stmt->bindValue(':id', $id, \PDO::PARAM_INT);
         $stmt->execute();
 
         return $stmt->fetch(\PDO::FETCH_ASSOC);
-            }
+    }
+
+
     public function selectImages(int $id): array{
 
         $sql = "SELECT *

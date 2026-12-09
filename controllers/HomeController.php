@@ -15,8 +15,19 @@ class HomeController {
 
         $categories = [];
 
+        $form = [
+            'search' => trim($_GET['search'] ?? ''),
+            'city_id' => $_GET['city_id'] ?? '',
+            'sort' => $_GET['sort'] ?? 'name',
+            'categories' => []
+        ];
+
         $shop = new Shop();
-        $shops = $shop->selectAll();
+        $shops = $shop->selectAll(
+            $form['search'],
+            $form['city_id'],
+            $form['sort']
+        );
 
         foreach ($shops as &$shop) {
 
@@ -32,46 +43,6 @@ class HomeController {
         }
 
         unset($shop);
-
-        $form = [
-            'search' => trim($_GET['search'] ?? ''),
-            'city_id' => $_GET['city_id'] ?? '',
-            'sort' => $_GET['sort'] ?? 'name',
-            'categories' => []
-        ];
-
-        if ($form['city_id'] != '') {
-            $shops = array_filter($shops, function ($shop) use ($form) {
-                return $shop['city_id'] == $form['city_id'];
-            });
-        }
-
-        if ($form['search'] != '') {
-            $shops = array_filter($shops, function ($shop) use ($form) {
-                return stripos($shop['name'], $form['search']) !== false;
-            });
-        }
-
-        switch ($form['sort']) {
-
-            case 'rating':
-                usort($shops, function ($a, $b) {
-                    return $b['average_rating'] <=> $a['average_rating'];
-                });
-                break;
-
-            case 'newest':
-                usort($shops, function ($a, $b) {
-                    return strcmp($b['created_at'], $a['created_at']);
-                });
-                break;
-
-            default:
-                usort($shops, function ($a, $b) {
-                    return strcmp($a['name'], $b['name']);
-                });
-                break;
-        }
 
         View::render('home', [
             'cities' => $cities,
