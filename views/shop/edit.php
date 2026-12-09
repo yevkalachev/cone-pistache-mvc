@@ -1,0 +1,132 @@
+{{ include('layouts/header.php', {title: 'Modifier une crèmerie'}) }}
+
+<section class="shop-create">
+
+    <header class="shop-create__header">
+        <h1>Modifier une crèmerie</h1>
+    </header>
+
+    <form class="shop-create__form"
+          method="post"
+          action="{{ base }}/shops/edit/{{ shop.id }}">
+
+        <div class="shop-create__field">
+            <label for="name" class="site-form-label">
+                Nom <span aria-hidden="true">*</span>
+            </label>
+
+            <input type="text"
+                   id="name"
+                   class="site-form-input"
+                   name="name"
+                   value="{{ shop.name }}"
+                   maxlength="80"
+                   autocomplete="organization"
+                   required>
+        </div>
+
+        <div class="shop-create__field">
+            <label for="description" class="site-form-label">
+                Description
+            </label>
+
+            <textarea id="description"
+                      class="site-form-input"
+                      name="description"
+                      rows="6"
+                      maxlength="2000">{{ shop.description }}</textarea>
+        </div>
+
+        <div class="shop-create__address">
+
+            <div class="shop-create__field">
+                <label for="address" class="site-form-label">
+                    Adresse *
+                </label>
+
+                <input type="text"
+                       id="address"
+                       class="site-form-input"
+                       name="address"
+                       value="{{ shop.address }}"
+                       maxlength="100"
+                       required>
+            </div>
+
+            <div class="shop-create__field">
+                <label for="province_id" class="site-form-label">
+                    Province *
+                </label>
+
+                <select id="province_id"
+                        class="site-form-input"
+                        name="province_id"
+                        required>
+
+                    <option value="">Choisir une province</option>
+
+                    {% for province in provinces %}
+                    <option value="{{ province.id }}"
+                            {% if province.name == shop.province %}selected{% endif %}>
+                        {{ province.name }}
+                    </option>
+                    {% endfor %}
+
+                </select>
+            </div>
+
+            <div class="shop-create__field">
+                <label for="city_id" class="site-form-label">
+                    Ville *
+                </label>
+
+                <select id="city_id"
+                        class="site-form-input"
+                        name="city_id"
+                        required>
+
+                    <option value="">Choisir une ville</option>
+
+                    {% for city in cities %}
+                    <option value="{{ city.id }}"
+                            {% if city.id == shop.city_id %}selected{% endif %}>
+                        {{ city.name }}
+                    </option>
+                    {% endfor %}
+
+                </select>
+            </div>
+
+            <div class="shop-create__field">
+                <label for="postal_code" class="site-form-label">
+                    Code postal
+                </label>
+
+                <input type="text"
+                       id="postal_code"
+                       class="site-form-input"
+                       name="postal_code"
+                       value="{{ shop.postal_code }}"
+                       maxlength="15">
+            </div>
+
+        </div>
+
+        <div class="shop-create__actions">
+
+            <a class="site-button shop-create__cancel"
+               href="{{ base }}/shops/owned">
+                Annuler
+            </a>
+
+            <button class="site-button shop-create__submit"
+                    type="submit">
+                Enregistrer les modifications
+            </button>
+
+        </div>
+    </form>
+
+</section>
+
+{{ include('layouts/footer.php') }}

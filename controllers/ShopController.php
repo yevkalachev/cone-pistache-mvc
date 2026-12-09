@@ -147,4 +147,135 @@ class ShopController {
 
         echo "Impossible d'ajouter la crèmerie.";
     }
+
+
+    public function edit(array $data = []){
+
+        Auth::privilege('owner');
+
+        $id = (int) ($data['id'] ?? 0);
+
+        $shopModel = new Shop;
+
+        $shop = $shopModel->selectDetail($id);
+
+        if (!$shop) {
+
+            http_response_code(404);
+
+            echo "Crèmerie introuvable.";
+
+            return;
+        }
+
+        if ((int) $shop['owner_id'] !== (int) $_SESSION['user_id']) {
+
+            http_response_code(403);
+
+            echo "Vous ne pouvez pas modifier cette crèmerie.";
+
+            return;
+        }
+
+        $provinceModel = new Province;
+        $cityModel = new City;
+
+        $provinces = $provinceModel->select('name');
+        $cities = $cityModel->select('name');
+
+        return View::render('shop/edit', [
+            'shop' => $shop,
+            'provinces' => $provinces,
+            'cities' => $cities
+        ]);
+    }
+
+    public function update(array $data, array $params){
+
+        Auth::privilege('owner');
+
+
+        $id = (int) ($params['id'] ?? 0);
+
+        $shopModel = new Shop;
+
+        $shop = $shopModel->selectDetail($id);
+
+        if (!$shop) {
+
+            http_response_code(404);
+
+            echo "Crèmerie introuvable.";
+
+            return;
+        }
+
+        if ((int) $shop['owner_id'] !== (int) $_SESSION['user_id']) {
+
+            http_response_code(403);
+
+            echo "Vous ne pouvez pas modifier cette crèmerie.";
+
+            return;
+        }
+
+        $name = trim($data['name'] ?? '');
+        $description = trim($data['description'] ?? '');
+        $address = trim($data['address'] ?? '');
+        $postalCode = trim($data['postal_code'] ?? '');
+
+        $cityId = (int) ($data['city_id'] ?? 0);
+        $provinceId = (int) ($data['province_id'] ?? 0);
+
+        if ($name === '' || $address === '') {
+
+            http_response_code(422);
+
+            echo "Le nom et l'adresse sont obligatoires.";
+
+            return;
+        }
+
+        if (mb_strlen($name) > 200 ||
+            mb_strlen($address) > 100 ||
+            mb_strlen($postalCode) > 15) {
+
+            http_response_code(422);
+
+            echo "Un champ dépasse la longueur autorisée.";
+
+            return;
+        }
+
+        $cityModel = new City;
+
+        if (!$cityModel->belongsToProvince($cityId, $provinceId)) {
+
+            http_response_code(422);
+
+            echo "La ville sélectionnée ne correspond pas à la province.";
+
+            return;
+        }
+
+        $updatedShop = [
+            'name' => $name,
+            'description' => $description,
+            'address' => $address,
+            'postal_code' => $postalCode,
+            'city_id' => $cityId,
+            'updated_at' => date('Y-m-d H:i:s')
+        ];
+
+        if ($shopModel->update($updatedShop, $id)) {
+
+            header('Location: ' . BASE . '/shops/owned');
+
+            exit;
+        }
+
+        http_response_code(500);
+
+        echo "Impossible de modifier la crèmerie.";
+    }
 }

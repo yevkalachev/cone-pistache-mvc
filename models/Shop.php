@@ -12,7 +12,8 @@ class Shop extends CRUD{
         'address',
         'postal_code',
         'owner_id',
-        'city_id'
+        'city_id',
+        'updated_at'
     ];
 
     public function selectAll(): array{
