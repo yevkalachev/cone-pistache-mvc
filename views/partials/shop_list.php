@@ -53,13 +53,24 @@
 
             {% if owned|default(false) %}
 
-            <form method="post"
-                  action="{{ base }}/shops/delete/{{ shop.id }}"
-                  onsubmit="return confirm('Voulez-vous vraiment supprimer cette crèmerie ?');">
+            <div class="shop-card__actions">
 
-                <button type="submit">Supprimer</button>
+                <a class="site-button"
+                   href="{{ base }}/shops/edit/{{ shop.id }}">
+                    Modifier
+                </a>
 
-            </form>
+                <form method="post"
+                      action="{{ base }}/shops/delete/{{ shop.id }}"
+                      onsubmit="return confirm('Voulez-vous vraiment supprimer cette crèmerie ?');">
+
+                    <button class="site-button" type="submit">
+                        Supprimer
+                    </button>
+
+                </form>
+
+            </div>
 
             {% endif %}
         </article>

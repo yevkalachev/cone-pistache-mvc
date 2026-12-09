@@ -374,3 +374,13 @@
     }
 }
 
+/* Champs d'images vides */
+
+.shop-create__images input:placeholder-shown {
+    background-color: #f0eee5;
+    border-color: #a6a18c;
+}
+
+.shop-create__images input:focus {
+    background-color: #ffffff;
+}

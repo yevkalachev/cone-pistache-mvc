@@ -112,6 +112,67 @@
 
         </div>
 
+        <!-- Section Images -->
+
+        <div class="shop-create__images">
+
+            <h2>Images</h2>
+
+            <div class="shop-create__images-panel">
+
+                <fieldset>
+
+                    <legend>Images de la crèmerie</legend>
+
+                    <div class="shop-create__field">
+                        <label for="image1" class="site-form-label">
+                            URL de l'image 1 *
+                        </label>
+
+                        <input type="text"
+                               id="image1"
+                               class="site-form-input"
+                               name="images[]"
+                               value="{{ images[0].image_url|default('') }}"
+                               maxlength="255"
+                               placeholder="https://exemple.com/image1.jpg"
+                               required>
+                    </div>
+
+                    <div class="shop-create__field">
+                        <label for="image2" class="site-form-label">
+                            URL de l'image 2
+                        </label>
+
+                        <input type="text"
+                               id="image2"
+                               class="site-form-input"
+                               name="images[]"
+                               value="{{ images[1].image_url|default('') }}"
+                               maxlength="255"
+                               placeholder="https://exemple.com/image2.jpg">
+                    </div>
+
+                    <div class="shop-create__field">
+                        <label for="image3" class="site-form-label">
+                            URL de l'image 3
+                        </label>
+
+                        <input type="text"
+                               id="image3"
+                               class="site-form-input"
+                               name="images[]"
+                               value="{{ images[2].image_url|default('') }}"
+                               maxlength="255"
+                               placeholder="https://exemple.com/image3.jpg">
+                    </div>
+
+                </fieldset>
+
+            </div>
+
+        </div>
+
         <div class="shop-create__actions">
 
             <a class="site-button shop-create__cancel"
@@ -125,6 +186,7 @@
             </button>
 
         </div>
+
     </form>
 
 </section>

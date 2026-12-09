@@ -8,11 +8,13 @@ use App\Models\Province;
 use App\Providers\View;
 use App\Providers\Auth;
 
-class ShopController {
+class ShopController
+{
 
-    public function show(array $data = []){
+    public function show(array $data = [])
+    {
 
-        $id = (int) ($data['id'] ?? 0);
+        $id = (int)($data['id'] ?? 0);
 
         $shopModel = new Shop;
 
@@ -35,11 +37,12 @@ class ShopController {
         ]);
     }
 
-    public function owned(){
+    public function owned()
+    {
 
         Auth::privilege('owner');
 
-        $ownerId = (int) $_SESSION['user_id'];
+        $ownerId = (int)$_SESSION['user_id'];
 
         $shopModel = new Shop;
 
@@ -65,7 +68,8 @@ class ShopController {
         ]);
     }
 
-    public function create(){
+    public function create()
+    {
 
         Auth::privilege('owner');
 
@@ -80,7 +84,9 @@ class ShopController {
             'cities' => $cities
         ]);
     }
-    public function store(array $data){
+
+    public function store(array $data)
+    {
 
         Auth::privilege('owner');
 
@@ -89,8 +95,50 @@ class ShopController {
         $address = trim($data['address'] ?? '');
         $postalCode = trim($data['postal_code'] ?? '');
 
-        $cityId = (int) ($data['city_id'] ?? 0);
-        $provinceId = (int) ($data['province_id'] ?? 0);
+        $cityId = (int)($data['city_id'] ?? 0);
+        $provinceId = (int)($data['province_id'] ?? 0);
+        $images = $data['images'] ?? [];
+
+        if (!is_array($images)) {
+            http_response_code(422);
+            echo "Les images sont invalides.";
+            return;
+        }
+
+        $validImages = [];
+
+        foreach ($images as $image) {
+
+            if (!is_string($image)) {
+                http_response_code(422);
+                echo "L'image est invalide.";
+                return;
+            }
+
+            $image = trim($image);
+
+            if ($image === '') {
+                continue;
+            }
+
+            if (mb_strlen($image) > 255 ||
+                !filter_var($image, FILTER_VALIDATE_URL) ||
+                !in_array(parse_url($image, PHP_URL_SCHEME), ['http', 'https'])) {
+
+                http_response_code(422);
+                echo "L'URL de l'image est invalide.";
+                return;
+            }
+
+            $validImages[] = $image;
+        }
+
+        if (count($validImages) < 1 || count($validImages) > 3) {
+
+            http_response_code(422);
+            echo "Vous devez ajouter entre une et trois images.";
+            return;
+        }
 
         if ($name === '' || $address === '') {
 
@@ -130,30 +178,63 @@ class ShopController {
             'description' => $description,
             'address' => $address,
             'postal_code' => $postalCode,
-            'owner_id' => (int) $_SESSION['user_id'],
+            'owner_id' => (int)$_SESSION['user_id'],
             'city_id' => $cityId
         ];
 
-        $shopId = $shopModel->insert($newShop);
+        try {
 
-        if ($shopId) {
+            $shopModel->beginTransaction();
+
+            $shopId = $shopModel->insert($newShop);
+
+            if (!$shopId) {
+                throw new \Exception("Impossible d'ajouter la crèmerie.");
+            }
+
+            $sql = "INSERT INTO shop_images (image_url, position, shop_id)
+            VALUES (:image_url, :position, :shop_id)";
+
+            $stmt = $shopModel->prepare($sql);
+
+            foreach ($validImages as $index => $image) {
+
+                $stmt->bindValue(':image_url', $image);
+
+                $stmt->bindValue(':position', $index + 1, \PDO::PARAM_INT);
+
+                $stmt->bindValue(':shop_id', (int)$shopId, \PDO::PARAM_INT);
+
+                if (!$stmt->execute()) {
+                    throw new \Exception("Impossible d'ajouter l'image.");
+                }
+            }
+
+            $shopModel->commit();
 
             header('Location: ' . BASE . '/shops/owned');
 
             exit;
+
+        } catch (\Exception $e) {
+
+            if ($shopModel->inTransaction()) {
+                $shopModel->rollBack();
+            }
+
+            http_response_code(500);
+
+            echo "Impossible d'ajouter la crèmerie et ses images.";
         }
-
-        http_response_code(500);
-
-        echo "Impossible d'ajouter la crèmerie.";
     }
 
 
-    public function edit(array $data = []){
+    public function edit(array $data = [])
+    {
 
         Auth::privilege('owner');
 
-        $id = (int) ($data['id'] ?? 0);
+        $id = (int)($data['id'] ?? 0);
 
         $shopModel = new Shop;
 
@@ -168,7 +249,7 @@ class ShopController {
             return;
         }
 
-        if ((int) $shop['owner_id'] !== (int) $_SESSION['user_id']) {
+        if ((int)$shop['owner_id'] !== (int)$_SESSION['user_id']) {
 
             http_response_code(403);
 
@@ -183,19 +264,22 @@ class ShopController {
         $provinces = $provinceModel->select('name');
         $cities = $cityModel->select('name');
 
+        $images = $shopModel->selectImages($id);
+
         return View::render('shop/edit', [
             'shop' => $shop,
             'provinces' => $provinces,
-            'cities' => $cities
+            'cities' => $cities,
+            'images' => $images
         ]);
     }
 
-    public function update(array $data, array $params){
+    public function update(array $data, array $params)
+    {
 
         Auth::privilege('owner');
 
-
-        $id = (int) ($params['id'] ?? 0);
+        $id = (int)($params['id'] ?? 0);
 
         $shopModel = new Shop;
 
@@ -204,18 +288,14 @@ class ShopController {
         if (!$shop) {
 
             http_response_code(404);
-
             echo "Crèmerie introuvable.";
-
             return;
         }
 
-        if ((int) $shop['owner_id'] !== (int) $_SESSION['user_id']) {
+        if ((int)$shop['owner_id'] !== (int)$_SESSION['user_id']) {
 
             http_response_code(403);
-
             echo "Vous ne pouvez pas modifier cette crèmerie.";
-
             return;
         }
 
@@ -224,15 +304,65 @@ class ShopController {
         $address = trim($data['address'] ?? '');
         $postalCode = trim($data['postal_code'] ?? '');
 
-        $cityId = (int) ($data['city_id'] ?? 0);
-        $provinceId = (int) ($data['province_id'] ?? 0);
+        $cityId = (int)($data['city_id'] ?? 0);
+        $provinceId = (int)($data['province_id'] ?? 0);
+
+        $images = $data['images'] ?? [];
+
+        if (!is_array($images)) {
+
+            http_response_code(422);
+            echo "Les images sont invalides.";
+            return;
+        }
+
+        $validImages = [];
+
+        foreach ($images as $image) {
+
+            if (!is_string($image)) {
+
+                http_response_code(422);
+                echo "L'image est invalide.";
+                return;
+            }
+
+            $image = trim($image);
+
+            if ($image === '') {
+                continue;
+            }
+
+            $isValidUrl = filter_var($image, FILTER_VALIDATE_URL) &&
+                in_array(parse_url($image, PHP_URL_SCHEME), ['http', 'https']);
+
+            $isLocalImage = preg_match(
+                '~^/public/images/[a-zA-Z0-9_-]+\.(jpg|jpeg|png|webp|gif)$~i',
+                $image
+            );
+
+            if (mb_strlen($image) > 255 ||
+                (!$isValidUrl && !$isLocalImage)) {
+
+                http_response_code(422);
+                echo "L'URL de l'image est invalide.";
+                return;
+            }
+
+            $validImages[] = $image;
+        }
+
+        if (count($validImages) < 1 || count($validImages) > 3) {
+
+            http_response_code(422);
+            echo "Vous devez ajouter entre une et trois images.";
+            return;
+        }
 
         if ($name === '' || $address === '') {
 
             http_response_code(422);
-
             echo "Le nom et l'adresse sont obligatoires.";
-
             return;
         }
 
@@ -241,9 +371,7 @@ class ShopController {
             mb_strlen($postalCode) > 15) {
 
             http_response_code(422);
-
             echo "Un champ dépasse la longueur autorisée.";
-
             return;
         }
 
@@ -252,9 +380,7 @@ class ShopController {
         if (!$cityModel->belongsToProvince($cityId, $provinceId)) {
 
             http_response_code(422);
-
             echo "La ville sélectionnée ne correspond pas à la province.";
-
             return;
         }
 
@@ -267,22 +393,85 @@ class ShopController {
             'updated_at' => date('Y-m-d H:i:s')
         ];
 
-        if ($shopModel->update($updatedShop, $id)) {
+        try {
+
+            $shopModel->beginTransaction();
+
+            if (!$shopModel->update($updatedShop, $id)) {
+
+                throw new \Exception(
+                    "Impossible de modifier la crèmerie."
+                );
+            }
+
+            // Supprimer les anciennes images
+
+            $sql = "DELETE FROM shop_images
+                WHERE shop_id = :shop_id";
+
+            $stmt = $shopModel->prepare($sql);
+
+            $stmt->bindValue(':shop_id', $id, \PDO::PARAM_INT);
+
+            if (!$stmt->execute()) {
+
+                throw new \Exception(
+                    "Impossible de supprimer les anciennes images."
+                );
+            }
+
+            // Enregistrer les nouvelles images
+
+            $sql = "INSERT INTO shop_images
+                (image_url, position, shop_id)
+                VALUES (:image_url, :position, :shop_id)";
+
+            $stmt = $shopModel->prepare($sql);
+
+            foreach ($validImages as $index => $image) {
+
+                $stmt->bindValue(':image_url', $image);
+
+                $stmt->bindValue(
+                    ':position', $index + 1, \PDO::PARAM_INT
+                );
+
+                $stmt->bindValue(
+                    ':shop_id', $id, \PDO::PARAM_INT
+                );
+
+                if (!$stmt->execute()) {
+
+                    throw new \Exception(
+                        "Impossible d'ajouter l'image."
+                    );
+                }
+            }
+
+            $shopModel->commit();
 
             header('Location: ' . BASE . '/shops/owned');
 
             exit;
+
+        } catch (\Exception $e) {
+
+            if ($shopModel->inTransaction()) {
+                $shopModel->rollBack();
+            }
+
+            http_response_code(500);
+
+            echo "Impossible de modifier la crèmerie et ses images.";
         }
-
-        http_response_code(500);
-
-        echo "Impossible de modifier la crèmerie.";
     }
-    public function delete(array $data, array $params){
+
+    public function delete(array $data, array $params)
+    {
 
         Auth::privilege('owner');
 
-        $id = (int) ($params['id'] ?? 0);
+        $id = (int)($params['id'] ?? 0);
 
         $shopModel = new Shop;
 
@@ -297,7 +486,7 @@ class ShopController {
             return;
         }
 
-        if ((int) $shop['owner_id'] !== (int) $_SESSION['user_id']) {
+        if ((int)$shop['owner_id'] !== (int)$_SESSION['user_id']) {
 
             http_response_code(403);
 
@@ -308,16 +497,48 @@ class ShopController {
 
         try {
 
-            if ($shopModel->delete($id)) {
+            $shopModel->beginTransaction();
 
-                header('Location: ' . BASE . '/shops/owned');
+            // Supprimer les images associées
 
-                exit;
+            $sql = "DELETE FROM shop_images
+                WHERE shop_id = :shop_id";
+
+            $stmt = $shopModel->prepare($sql);
+
+            $stmt->bindValue(':shop_id', $id, \PDO::PARAM_INT);
+
+            if (!$stmt->execute()) {
+
+                throw new \Exception(
+                    "Impossible de supprimer les images."
+                );
             }
 
-        } catch (\PDOException $e) {
+            // Supprimer la crèmerie
 
-            if ($e->getCode() === '23000') {
+            if (!$shopModel->delete($id)) {
+
+                throw new \Exception(
+                    "Impossible de supprimer la crèmerie."
+                );
+            }
+
+            $shopModel->commit();
+
+            header('Location: ' . BASE . '/shops/owned');
+
+            exit;
+
+        } catch (\Exception $e) {
+
+            if ($shopModel->inTransaction()) {
+
+                $shopModel->rollBack();
+            }
+
+            if ($e instanceof \PDOException &&
+                $e->getCode() === '23000') {
 
                 http_response_code(409);
 
@@ -325,10 +546,10 @@ class ShopController {
 
                 return;
             }
+
+            http_response_code(500);
+
+            echo "Impossible de supprimer la crèmerie.";
         }
-
-        http_response_code(500);
-
-        echo "Impossible de supprimer la crèmerie.";
     }
 }
