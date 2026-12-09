@@ -278,4 +278,57 @@ class ShopController {
 
         echo "Impossible de modifier la crèmerie.";
     }
+    public function delete(array $data, array $params){
+
+        Auth::privilege('owner');
+
+        $id = (int) ($params['id'] ?? 0);
+
+        $shopModel = new Shop;
+
+        $shop = $shopModel->selectDetail($id);
+
+        if (!$shop) {
+
+            http_response_code(404);
+
+            echo "Crèmerie introuvable.";
+
+            return;
+        }
+
+        if ((int) $shop['owner_id'] !== (int) $_SESSION['user_id']) {
+
+            http_response_code(403);
+
+            echo "Vous ne pouvez pas supprimer cette crèmerie.";
+
+            return;
+        }
+
+        try {
+
+            if ($shopModel->delete($id)) {
+
+                header('Location: ' . BASE . '/shops/owned');
+
+                exit;
+            }
+
+        } catch (\PDOException $e) {
+
+            if ($e->getCode() === '23000') {
+
+                http_response_code(409);
+
+                echo "Cette crèmerie contient des données associées.";
+
+                return;
+            }
+        }
+
+        http_response_code(500);
+
+        echo "Impossible de supprimer la crèmerie.";
+    }
 }

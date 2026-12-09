@@ -51,10 +51,22 @@
             </ul>
             {% endif %}
 
+            {% if owned|default(false) %}
+
+            <form method="post"
+                  action="{{ base }}/shops/delete/{{ shop.id }}"
+                  onsubmit="return confirm('Voulez-vous vraiment supprimer cette crèmerie ?');">
+
+                <button type="submit">Supprimer</button>
+
+            </form>
+
+            {% endif %}
         </article>
     </div>
     {% endfor %}
 </div>
+
 {% else %}
 <p class="shop-list__empty">
     Aucune crèmerie trouvée.
