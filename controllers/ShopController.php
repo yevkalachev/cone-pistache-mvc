@@ -3,6 +3,7 @@
 namespace App\Controllers;
 
 use App\Models\Shop;
+use App\Models\Favorite;
 use App\Models\City;
 use App\Models\Province;
 use App\Providers\View;
@@ -13,7 +14,6 @@ class ShopController
 
     public function show(array $data = [])
     {
-
         $id = (int)($data['id'] ?? 0);
 
         $shopModel = new Shop;
@@ -30,10 +30,23 @@ class ShopController
 
         $reviews = $shopModel->selectReviews($id);
 
+        $isFavorite = false;
+
+        if (isset($_SESSION['user_id'])) {
+
+            $favoriteModel = new Favorite;
+
+            $isFavorite = $favoriteModel->isFavorite(
+                (int)$_SESSION['user_id'],
+                $id
+            );
+        }
+
         return View::render('shop/show', [
             'shop' => $shop,
             'images' => $images,
-            'reviews' => $reviews
+            'reviews' => $reviews,
+            'isFavorite' => $isFavorite
         ]);
     }
 

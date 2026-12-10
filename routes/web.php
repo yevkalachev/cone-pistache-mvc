@@ -40,6 +40,13 @@ Route::post('/shops/edit/{id}', 'ShopController@update');
 
 Route::post('/shops/delete/{id}', 'ShopController@delete');
 
+// Gestion des favoris
+Route::get('/shops/favorites', 'FavoriteController@index');
+
+Route::post('/shops/{id}/favorites', 'FavoriteController@store');
+
+Route::post('/shops/{id}/favorites/delete', 'FavoriteController@delete');
+
 // Consultation publique
 Route::get('/shops/{id}', 'ShopController@show');
 

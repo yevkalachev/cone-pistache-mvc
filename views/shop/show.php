@@ -7,6 +7,27 @@
             <h1 class="shop-detail__title">
                 {{ shop.name }}
             </h1>
+
+            {% if not guest %}
+
+            <form class="favorite-form shop-detail__favorite"
+                  method="post"
+                  action="{{ base }}/shops/{{ shop.id }}/favorites{% if isFavorite %}/delete{% endif %}">
+
+                <button class="site-button shop-detail__button"
+                        type="submit">
+
+                    {% if isFavorite %}
+                    Retirer des favoris
+                    {% else %}
+                    Ajouter aux favoris
+                    {% endif %}
+
+                </button>
+
+            </form>
+
+            {% endif %}
         </header>
 
         <section class="shop-detail__section shop-detail__section--address">
