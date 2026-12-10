@@ -59,6 +59,7 @@ UNLOCK TABLES;
 
 LOCK TABLES `product` WRITE;
 /*!40000 ALTER TABLE `product` DISABLE KEYS */;
+INSERT INTO `product` VALUES (1,4.50,'Glace à la pistache','Pistache',1),(2,4.00,'Glace au chocolat','Chocolat',1),(3,3.50,'Glace à la vanille','Vanille',2),(4,4.00,'Glace au chocolat','Chocolat',2),(5,4.50,'Glace au chocolat','Chocolat',4),(11,4.50,'Glace aux fraises','Fraise',7),(12,4.50,'Glace aux framboises','Framboise',7),(13,5.00,'Glace aux bleuets','Bleuet',7),(14,4.50,'Glace au caramel salé','Caramel',8),(15,5.00,'Glace au café','Café',8),(16,4.00,'Glace à la vanille','Vanille',8),(17,5.00,'Sorbet à la mangue','Mangue',9),(18,4.50,'Sorbet au citron','Citron',9),(19,4.50,'Glace aux fraises','Fraise',9),(20,4.50,'Glace aux framboises','Framboise',10),(21,4.00,'Glace aux fraises','Fraise',10),(22,5.00,'Glace aux bleuets','Bleuet',10),(23,4.50,'Sorbet au citron','Citron',11),(24,5.00,'Sorbet à la mangue','Mangue',11),(25,4.50,'Glace à la menthe','Menthe',11),(26,4.50,'Glace à la menthe','Menthe',12),(27,4.50,'Glace au chocolat','Chocolat',12),(28,4.00,'Glace à la vanille','Vanille',12),(29,5.00,'Glace au café','Café',13),(30,4.50,'Glace au chocolat','Chocolat',13),(31,4.50,'Glace au caramel salé','Caramel',13),(32,5.00,'Glace aux bleuets','Bleuet',14),(33,4.50,'Glace aux framboises','Framboise',14),(34,4.50,'Glace aux fraises','Fraise',14);
 /*!40000 ALTER TABLE `product` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -97,7 +98,7 @@ UNLOCK TABLES;
 
 LOCK TABLES `shop_images` WRITE;
 /*!40000 ALTER TABLE `shop_images` DISABLE KEYS */;
-INSERT INTO `shop_images` VALUES (1,'/public/images/pistache.jpg',1,1),(2,'/public/images/vanille.jpg',1,2);
+INSERT INTO `shop_images` VALUES (15,'/public/images/chocolat.jpg',1,4),(16,'/public/images/pistache.jpg',1,1),(17,'/public/images/vanille.jpg',1,2),(21,'/public/images/caramel.jpg',1,8),(22,'/public/images/Intérieur.jpg',2,8),(23,'/public/images/Extérieur.jpg',3,8),(24,'/public/images/mangue.jpg',1,9),(25,'/public/images/Intérieur.jpg',2,9),(26,'/public/images/Extérieur.jpg',3,9),(27,'/public/images/framboise.jpg',1,10),(28,'/public/images/Intérieur.jpg',2,10),(29,'/public/images/Extérieur.jpg',3,10),(30,'/public/images/citron.jpg',1,11),(31,'/public/images/Intérieur.jpg',2,11),(32,'/public/images/Extérieur.jpg',3,11),(33,'/public/images/menthe.jpg',1,12),(34,'/public/images/Intérieur.jpg',2,12),(35,'/public/images/Extérieur.jpg',3,12),(36,'/public/images/cafe.jpg',1,13),(37,'/public/images/Intérieur.jpg',2,13),(38,'/public/images/Extérieur.jpg',3,13),(39,'/public/images/bleuet.jpg',1,14),(40,'/public/images/Intérieur.jpg',2,14),(41,'/public/images/Extérieur.jpg',3,14),(42,'/public/images/Intérieur.jpg',2,1),(43,'/public/images/Extérieur.jpg',3,1),(44,'/public/images/Intérieur.jpg',2,2),(45,'/public/images/Extérieur.jpg',3,2),(46,'/public/images/Intérieur.jpg',2,4),(47,'/public/images/Extérieur.jpg',3,4),(51,'/public/images/fraise.jpg',1,7),(52,'/public/images/Intérieur.jpg',2,7),(53,'/public/images/Extérieur.jpg',3,7);
 /*!40000 ALTER TABLE `shop_images` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -107,7 +108,7 @@ UNLOCK TABLES;
 
 LOCK TABLES `shops` WRITE;
 /*!40000 ALTER TABLE `shops` DISABLE KEYS */;
-INSERT INTO `shops` VALUES (1,'Crèmerie Pistache','Une crèmerie artisanale.','123 rue Ontario',NULL,NULL,NULL,'2026-12-02 19:00:20','2026-12-02 19:00:20',1,1),(2,'Crèmerie Vanille','Des glaces pour toute la famille.','456 rue Sherbrooke',NULL,NULL,NULL,'2026-12-02 19:00:20','2026-12-02 19:00:20',1,1);
+INSERT INTO `shops` VALUES (1,'Crèmerie Pistache','Une crèmerie artisanale spécialisée dans les glaces à la pistache et au chocolat.','123 rue Ontario','',NULL,NULL,'2026-12-02 19:00:20','2026-12-10 17:32:42',1,1),(2,'Crèmerie Vanille','Des glaces pour toute la famille.','456 rue Sherbrooke','',NULL,NULL,'2026-12-02 19:00:20','2026-12-10 17:33:16',1,1),(4,'Crèmerie Chocolat','Une crèmerie spécialisée dans les glaces au chocolat.','789 rue Saint-Denis','H2J 2L1',NULL,NULL,'2026-12-08 18:26:50','2026-12-10 17:32:00',1,1),(7,'Crèmerie Fraise','Une crèmerie artisanale spécialisée dans les glaces aux fraises et aux fruits frais.','150 boulevard des Laurentides','L7N 1A1',NULL,NULL,'2026-12-10 12:36:17','2026-12-10 18:47:42',1,2),(8,'Crèmerie Caramel','Une crèmerie artisanale proposant des glaces au caramel salé, au café et à la vanille.','250 boulevard Saint-Martin','H7M 1Y1',NULL,NULL,'2026-12-10 12:38:24','2026-12-10 12:38:24',1,2),(9,'Crèmerie Mangue','Une crèmerie spécialisée dans les glaces tropicales et les sorbets aux fruits frais.','180 rue Saint-Charles','J4H 1C6',NULL,NULL,'2026-12-10 12:40:45','2026-12-10 12:40:45',1,3),(10,'Crèmerie Framboise','Une crèmerie artisanale proposant des glaces aux framboises, aux fraises et aux bleuets.','320 rue Rachel Est','H2J 2J1',NULL,NULL,'2026-12-10 12:42:20','2026-12-10 12:42:20',1,1),(11,'Crèmerie Citron','Une crèmerie spécialisée dans les sorbets rafraîchissants au citron et aux fruits tropicaux.','420 rue Saint-Laurent','J4H 1M1',NULL,NULL,'2026-12-10 12:44:03','2026-12-10 12:44:03',1,3),(12,'Crèmerie Menthe','Une crèmerie artisanale proposant des glaces à la menthe, au chocolat et à la vanille.','350 boulevard de la Concorde','H7G 2E5',NULL,NULL,'2026-12-10 12:45:38','2026-12-10 12:45:38',1,2),(13,'Crèmerie Café','Une crèmerie artisanale spécialisée dans les glaces au café, au chocolat et au caramel salé.','520 rue Saint-Denis','H2J 2L5',NULL,NULL,'2026-12-10 12:47:19','2026-12-10 12:47:19',1,1),(14,'Crèmerie Bleuet','Une crèmerie artisanale proposant des glaces aux bleuets et aux petits fruits du Québec.','280 rue Saint-Charles','J4H 1H3',NULL,NULL,'2026-12-10 12:48:40','2026-12-10 12:48:40',1,3);
 /*!40000 ALTER TABLE `shops` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -130,4 +131,4 @@ UNLOCK TABLES;
 /*!40101 SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION */;
 /*!40111 SET SQL_NOTES=@OLD_SQL_NOTES */;
 
--- Dump completed on 2026-12-08 18:15:05
+-- Dump completed on 2026-12-10 13:52:00

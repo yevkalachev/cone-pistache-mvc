@@ -133,12 +133,12 @@ class LiveSearch extends HTMLElement {
      * @returns {Array<string>}
      */
     #getCheckedCategories(form) {
-        const checkedEls = form.querySelectorAll('input[name="categories"]:checked');
+        const checkedEls = form.querySelectorAll('input[name="categories[]"]:checked');
 
         const categories = [];
 
         for(const checkedEl of checkedEls) {
-            categories.push(checkedEl.labels[0].textContent.trim());
+            categories.push(checkedEl.value);
         }
 
         return categories;

@@ -43,7 +43,16 @@ class HomeController {
                 ]
             ];
 
-            $shop['categories'] = $shopModel->selectCategoriesByShop($shop['id']);
+            $shopCategories = $shopModel->selectCategoriesByShop($shop['id']);
+
+            $shop['categories'] = [];
+
+            foreach ($shopCategories as $category) {
+                $shop['categories'][] = [
+                    'id' => $category,
+                    'name' => $category
+                ];
+            }
         }
 
         unset($shop);

@@ -124,7 +124,7 @@
                             URL de l'image 1 *
                         </label>
 
-                        <input type="url"
+                        <input type="text"
                                id="image1"
                                class="site-form-input"
                                name="images[]"
@@ -138,7 +138,7 @@
                             URL de l'image 2
                         </label>
 
-                        <input type="url"
+                        <input type="text"
                                id="image2"
                                class="site-form-input"
                                name="images[]"
@@ -151,7 +151,7 @@
                             URL de l'image 3
                         </label>
 
-                        <input type="url"
+                        <input type="text"
                                id="image3"
                                class="site-form-input"
                                name="images[]"

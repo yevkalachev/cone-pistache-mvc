@@ -134,9 +134,16 @@ class ShopController
                 continue;
             }
 
+            $isValidUrl = filter_var($image, FILTER_VALIDATE_URL) &&
+                in_array(parse_url($image, PHP_URL_SCHEME), ['http', 'https']);
+
+            $isLocalImage = preg_match(
+                '~^/public/images/[\p{L}0-9_-]+\.(jpg|jpeg|png|webp|gif)$~iu',
+                $image
+            );
+
             if (mb_strlen($image) > 255 ||
-                !filter_var($image, FILTER_VALIDATE_URL) ||
-                !in_array(parse_url($image, PHP_URL_SCHEME), ['http', 'https'])) {
+                (!$isValidUrl && !$isLocalImage)) {
 
                 http_response_code(422);
                 echo "L'URL de l'image est invalide.";
@@ -350,7 +357,7 @@ class ShopController
                 in_array(parse_url($image, PHP_URL_SCHEME), ['http', 'https']);
 
             $isLocalImage = preg_match(
-                '~^/public/images/[a-zA-Z0-9_-]+\.(jpg|jpeg|png|webp|gif)$~i',
+                '~^/public/images/[\p{L}0-9_-]+\.(jpg|jpeg|png|webp|gif)$~iu',
                 $image
             );
 
