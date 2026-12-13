@@ -8,6 +8,7 @@
 
     <form class="shop-create__form"
           method="post"
+          enctype="multipart/form-data"
           action="{{ base }}/shops/create">
 
         <div class="shop-create__field">
@@ -107,6 +108,7 @@
 
         </div>
 
+
         <!-- Section Images -->
 
         <div class="shop-create__images">
@@ -120,8 +122,9 @@
                     <legend>Images de la crèmerie</legend>
 
                     <div class="shop-create__field">
+
                         <label for="image1" class="site-form-label">
-                            URL de l'image 1 *
+                            URL de l'image 1
                         </label>
 
                         <input type="text"
@@ -129,11 +132,22 @@
                                class="site-form-input"
                                name="images[]"
                                maxlength="255"
-                               placeholder="https://exemple.com/image1.jpg"
-                               required>
+                               placeholder="https://exemple.com/image1.jpg">
+
+                        <label for="file1" class="site-form-label">
+                            Ou téléverser une image
+                        </label>
+
+                        <input type="file"
+                               id="file1"
+                               class="site-form-input"
+                               name="image_files[0]"
+                               accept="image/jpeg,image/png,image/webp">
+
                     </div>
 
                     <div class="shop-create__field">
+
                         <label for="image2" class="site-form-label">
                             URL de l'image 2
                         </label>
@@ -144,9 +158,21 @@
                                name="images[]"
                                maxlength="255"
                                placeholder="https://exemple.com/image2.jpg">
+
+                        <label for="file2" class="site-form-label">
+                            Ou téléverser une image
+                        </label>
+
+                        <input type="file"
+                               id="file2"
+                               class="site-form-input"
+                               name="image_files[1]"
+                               accept="image/jpeg,image/png,image/webp">
+
                     </div>
 
                     <div class="shop-create__field">
+
                         <label for="image3" class="site-form-label">
                             URL de l'image 3
                         </label>
@@ -157,13 +183,27 @@
                                name="images[]"
                                maxlength="255"
                                placeholder="https://exemple.com/image3.jpg">
+
+                        <label for="file3" class="site-form-label">
+                            Ou téléverser une image
+                        </label>
+
+                        <input type="file"
+                               id="file3"
+                               class="site-form-input"
+                               name="image_files[2]"
+                               accept="image/jpeg,image/png,image/webp">
+
                     </div>
+
+                    <small>Ajoutez au moins une image et au maximum trois images.</small>
 
                 </fieldset>
 
             </div>
 
         </div>
+
 
         <!-- Boutons du formulaire -->
 

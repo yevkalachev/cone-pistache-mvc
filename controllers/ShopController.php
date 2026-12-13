@@ -11,6 +11,56 @@ use App\Providers\Auth;
 
 class ShopController
 {
+    private function uploadImage(array $file): string
+    {
+        if ($file['error'] === UPLOAD_ERR_INI_SIZE ||
+            $file['error'] === UPLOAD_ERR_FORM_SIZE) {
+
+            throw new \InvalidArgumentException(
+                "L'image dépasse la taille maximale de 5 Mo."
+            );
+        }
+
+        if ($file['error'] !== UPLOAD_ERR_OK) {
+
+            throw new \InvalidArgumentException(
+                "Erreur de téléversement de l'image."
+            );
+        }
+
+        if ($file['size'] > 5 * 1024 * 1024) {
+            throw new \InvalidArgumentException("L'image dépasse 5 Mo.");
+        }
+
+        $finfo = new \finfo(FILEINFO_MIME_TYPE);
+        $mimeType = $finfo->file($file['tmp_name']);
+
+        $allowedTypes = [
+            'image/jpeg' => 'jpg',
+            'image/png' => 'png',
+            'image/webp' => 'webp'
+        ];
+
+        if (!isset($allowedTypes[$mimeType]) ||
+            !getimagesize($file['tmp_name'])) {
+            throw new \InvalidArgumentException("Le format de l'image est invalide.");
+        }
+
+        $extension = $allowedTypes[$mimeType];
+
+        $fileName = bin2hex(random_bytes(16)) . '.' . $extension;
+
+        $directory = dirname(__DIR__) . '/public/images/uploads/';
+
+        if (!move_uploaded_file(
+            $file['tmp_name'],
+            $directory . $fileName
+        )) {
+            throw new \Exception("Impossible de téléverser l'image.");
+        }
+
+        return '/public/images/uploads/' . $fileName;
+    }
 
     public function show(array $data = [])
     {
@@ -112,6 +162,9 @@ class ShopController
         $provinceId = (int)($data['province_id'] ?? 0);
         $images = $data['images'] ?? [];
 
+        $files = $_FILES['image_files'] ?? [];
+        $uploadedImages = [];
+
         if (!is_array($images)) {
             http_response_code(422);
             echo "Les images sont invalides.";
@@ -119,8 +172,24 @@ class ShopController
         }
 
         $validImages = [];
+        $pendingFiles = [];
 
-        foreach ($images as $image) {
+        for ($index = 0; $index < 3; $index++) {
+
+            $error = $files['error'][$index] ?? UPLOAD_ERR_NO_FILE;
+
+            if ($error !== UPLOAD_ERR_NO_FILE) {
+
+                $pendingFiles[$index] = [
+                    'error' => $error,
+                    'size' => $files['size'][$index],
+                    'tmp_name' => $files['tmp_name'][$index]
+                ];
+
+                continue;
+            }
+
+            $image = $images[$index] ?? '';
 
             if (!is_string($image)) {
                 http_response_code(422);
@@ -138,7 +207,7 @@ class ShopController
                 in_array(parse_url($image, PHP_URL_SCHEME), ['http', 'https']);
 
             $isLocalImage = preg_match(
-                '~^/public/images/[\p{L}0-9_-]+\.(jpg|jpeg|png|webp|gif)$~iu',
+                '~^/public/images/(?:uploads/)?[\p{L}0-9_-]+\.(jpg|jpeg|png|webp|gif)$~iu',
                 $image
             );
 
@@ -150,11 +219,12 @@ class ShopController
                 return;
             }
 
-            $validImages[] = $image;
+            $validImages[$index] = $image;
         }
 
-        if (count($validImages) < 1 || count($validImages) > 3) {
+        $imageCount = count($validImages) + count($pendingFiles);
 
+        if ($imageCount < 1 || $imageCount > 3) {
             http_response_code(422);
             echo "Vous devez ajouter entre une et trois images.";
             return;
@@ -204,9 +274,22 @@ class ShopController
 
         try {
 
-            $shopModel->beginTransaction();
+        foreach ($pendingFiles as $index => $file) {
 
-            $shopId = $shopModel->insert($newShop);
+            $imagePath = $this->uploadImage($file);
+
+            $uploadedImages[] = $imagePath;
+
+            $validImages[$index] = $imagePath;
+        }
+
+        ksort($validImages);
+
+        $validImages = array_values($validImages);
+
+        $shopModel->beginTransaction();
+
+        $shopId = $shopModel->insert($newShop);
 
             if (!$shopId) {
                 throw new \Exception("Impossible d'ajouter la crèmerie.");
@@ -236,16 +319,34 @@ class ShopController
 
             exit;
 
-        } catch (\Exception $e) {
+    } catch (\Exception $e) {
 
-            if ($shopModel->inTransaction()) {
-                $shopModel->rollBack();
+        if ($shopModel->inTransaction()) {
+            $shopModel->rollBack();
+        }
+
+        foreach ($uploadedImages as $imagePath) {
+
+            $filePath = dirname(__DIR__) . $imagePath;
+
+            if (is_file($filePath)) {
+                unlink($filePath);
+            }
+        }
+
+            if ($e instanceof \InvalidArgumentException) {
+
+                http_response_code(422);
+
+                echo $e->getMessage();
+
+                return;
             }
 
             http_response_code(500);
 
             echo "Impossible d'ajouter la crèmerie et ses images.";
-        }
+    }
     }
 
 
@@ -329,6 +430,9 @@ class ShopController
 
         $images = $data['images'] ?? [];
 
+        $files = $_FILES['image_files'] ?? [];
+        $uploadedImages = [];
+
         if (!is_array($images)) {
 
             http_response_code(422);
@@ -336,12 +440,28 @@ class ShopController
             return;
         }
 
-        $validImages = [];
 
-        foreach ($images as $image) {
+        $validImages = [];
+        $pendingFiles = [];
+
+        for ($index = 0; $index < 3; $index++) {
+
+            $error = $files['error'][$index] ?? UPLOAD_ERR_NO_FILE;
+
+            if ($error !== UPLOAD_ERR_NO_FILE) {
+
+                $pendingFiles[$index] = [
+                    'error' => $error,
+                    'size' => $files['size'][$index],
+                    'tmp_name' => $files['tmp_name'][$index]
+                ];
+
+                continue;
+            }
+
+            $image = $images[$index] ?? '';
 
             if (!is_string($image)) {
-
                 http_response_code(422);
                 echo "L'image est invalide.";
                 return;
@@ -357,7 +477,7 @@ class ShopController
                 in_array(parse_url($image, PHP_URL_SCHEME), ['http', 'https']);
 
             $isLocalImage = preg_match(
-                '~^/public/images/[\p{L}0-9_-]+\.(jpg|jpeg|png|webp|gif)$~iu',
+                '~^/public/images/(?:uploads/)?[\p{L}0-9_-]+\.(jpg|jpeg|png|webp|gif)$~iu',
                 $image
             );
 
@@ -369,15 +489,18 @@ class ShopController
                 return;
             }
 
-            $validImages[] = $image;
+            $validImages[$index] = $image;
         }
 
-        if (count($validImages) < 1 || count($validImages) > 3) {
+        $imageCount = count($validImages) + count($pendingFiles);
+
+        if ($imageCount < 1 || $imageCount > 3) {
 
             http_response_code(422);
             echo "Vous devez ajouter entre une et trois images.";
             return;
         }
+
 
         if ($name === '' || $address === '') {
 
@@ -414,6 +537,19 @@ class ShopController
         ];
 
         try {
+
+            foreach ($pendingFiles as $index => $file) {
+
+                $imagePath = $this->uploadImage($file);
+
+                $uploadedImages[] = $imagePath;
+
+                $validImages[$index] = $imagePath;
+            }
+
+            ksort($validImages);
+
+            $validImages = array_values($validImages);
 
             $shopModel->beginTransaction();
 
@@ -474,16 +610,36 @@ class ShopController
 
             exit;
 
+
         } catch (\Exception $e) {
 
             if ($shopModel->inTransaction()) {
                 $shopModel->rollBack();
             }
 
+            foreach ($uploadedImages as $imagePath) {
+
+                $filePath = dirname(__DIR__) . $imagePath;
+
+                if (is_file($filePath)) {
+                    unlink($filePath);
+                }
+            }
+
+            if ($e instanceof \InvalidArgumentException) {
+
+                http_response_code(422);
+
+                echo $e->getMessage();
+
+                return;
+            }
+
             http_response_code(500);
 
             echo "Impossible de modifier la crèmerie et ses images.";
         }
+
     }
 
     public function delete(array $data, array $params)
