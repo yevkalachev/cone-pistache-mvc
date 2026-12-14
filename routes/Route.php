@@ -28,6 +28,22 @@ class Route {
         $urlPath = $urlSegments[0];
         $method = $_SERVER['REQUEST_METHOD'];
 
+        // Protection CSRF
+        if ($method === 'POST' &&
+            $urlPath !== BASE . '/api/cities' &&
+            $urlPath !== BASE . '/api/account/password/validate') {
+
+            $token = $_POST['csrf_token'] ?? '';
+
+            if (!isset($_SESSION['csrf_token']) ||
+                !is_string($token) ||
+                !hash_equals($_SESSION['csrf_token'], $token)) {
+
+                http_response_code(403);
+                exit('Jeton CSRF invalide.');
+            }
+        }
+
     
         // echo $url;
         // echo "<br>";

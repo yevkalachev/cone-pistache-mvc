@@ -55,6 +55,8 @@ class Shop extends CRUD{
 
         if (!empty($categories)) {
 
+            $categories = array_values($categories);
+
             $placeholders = [];
 
             foreach ($categories as $index => $category) {

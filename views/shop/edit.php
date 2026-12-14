@@ -11,6 +11,7 @@
           method="post"
           enctype="multipart/form-data"
           action="{{ base }}/shops/edit/{{ shop.id }}">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
 
         <div class="shop-create__field">
             <label for="name" class="site-form-label">

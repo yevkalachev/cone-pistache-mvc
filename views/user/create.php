@@ -4,6 +4,7 @@
 <div class="auth-page grid">
 
     <form class="auth-page__card" method="post" action="{{ BASE }}/user/create">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
 
         <h1 class="auth-page__title">Créer un compte</h1>
 

@@ -3,6 +3,7 @@
 <h1 class="user-edit__title">Modifier mon compte</h1>
 
 <form class="user-edit__form" method="post">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
 
     {% if errors is defined %}
     <div class="site-form-errors">

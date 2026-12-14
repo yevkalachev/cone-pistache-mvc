@@ -62,7 +62,7 @@
 
 .dark-mode .footer {
     color: var(--color-text-white);
-    background-color: var(--color-icons-greenDark);
+    background-color: var(--color-footer-dark);
     border-top-color: var(--color-text-white);
 }
 

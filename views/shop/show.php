@@ -16,6 +16,7 @@
                 <form class="favorite-form shop-detail__favorite"
                       method="post"
                       action="{{ base }}/shops/{{ shop.id }}/favorites{% if isFavorite %}/delete{% endif %}">
+                    <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
 
                     <button class="site-button shop-detail__button"
                             type="submit">

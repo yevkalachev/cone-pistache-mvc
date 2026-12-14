@@ -63,6 +63,7 @@
                 <form method="post"
                       action="{{ base }}/shops/delete/{{ shop.id }}"
                       onsubmit="return confirm('Voulez-vous vraiment supprimer cette crèmerie ?');">
+                    <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
 
                     <button class="site-button" type="submit">
                         Supprimer

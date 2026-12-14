@@ -184,6 +184,18 @@
         color: var(--color-text-black);
     }
 
+    .nav-toggle {
+        display: block;
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        opacity: 0;
+    }
+
+    .nav-toggle:focus-visible + .nav-toggle__label {
+        outline: var(--outline-highlight);
+    }
+
     .nav-toggle__label {
         display: flex;
         grid-column: -2 / -1;

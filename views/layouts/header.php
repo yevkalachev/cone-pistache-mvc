@@ -16,10 +16,11 @@
     <nav class="nav">
         <a href="{{ base }}/" class="nav-logo brand-logo">Cone</a>
 
-        <input type="checkbox" id="nav-toggle" class="nav-toggle">
+        <input type="checkbox" id="nav-toggle" class="nav-toggle"
+               aria-label="Menu de navigation">
 
         <label for="nav-toggle" class="nav-toggle__label">
-            <span>&#x2630;</span>
+            <span aria-hidden="true">&#x2630;</span>
         </label>
 
         <ul class="nav-list">
@@ -58,6 +59,7 @@
 
             <li class="nav-list__item">
                 <form method="post" action="{{ base }}/logout" class="nav-list__form">
+                    <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
                     <button type="submit" class="nav-list__link nav-logout-button">Se déconnecter</button>
                 </form>
             </li>

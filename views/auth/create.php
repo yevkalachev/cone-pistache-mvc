@@ -3,6 +3,7 @@
 <div class="auth-page grid">
 
     <form class="auth-page__card" method="post">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
 
         <h1 class="auth-page__title">Se connecter</h1>
 
