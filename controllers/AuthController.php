@@ -3,6 +3,7 @@
 namespace App\Controllers;
 
 use App\Models\User;
+use App\Models\CustomerProfile;
 use App\Providers\View;
 use App\Providers\Validator;
 
@@ -25,6 +26,37 @@ class AuthController
         if ($val->isSuccess()) {
             $user = new User;
             if ($user->checkUser($data['username'], $data['password'])) {
+
+                // Créer le profil propriétaire s'il est manquant
+                if ($_SESSION['user_role'] === 'owner') {
+
+                    try {
+                        $profile = new CustomerProfile;
+                        $userId = (int)$_SESSION['user_id'];
+
+                        if (!$profile->selectByUser($userId)) {
+
+                            $sql = "INSERT INTO customer_profiles (user_id)
+                                    VALUES (:user_id)";
+
+                            $stmt = $profile->prepare($sql);
+
+                            if (!$stmt->execute(['user_id' => $userId])) {
+                                throw new \Exception('Profile creation failed');
+                            }
+                        }
+
+                    } catch (\Exception $e) {
+
+                        $_SESSION = [];
+                        session_destroy();
+
+                        return View::render('error', [
+                            'msg' => 'Impossible de créer le profil propriétaire.'
+                        ]);
+                    }
+                }
+
                 return View::redirect('');
             } else {
                 $errors['message'] = "Please check your credentials";

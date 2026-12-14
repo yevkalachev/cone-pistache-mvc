@@ -26,6 +26,10 @@ Route::get('/user', 'UserController@show');
 Route::get('/user/edit', 'UserController@edit');
 Route::post('/user/edit', 'UserController@update');
 
+// Gestion des commandes
+Route::get('/orders', 'OrderController@index');
+Route::get('/orders/{id}', 'OrderController@show');
+
 // Authentification
 Route::get('/login', 'AuthController@create');
 Route::post('/login', 'AuthController@store');

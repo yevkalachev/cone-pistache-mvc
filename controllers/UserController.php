@@ -14,7 +14,10 @@ class UserController {
     public function show(){
 
         Auth::session();
-        Auth::privilege('customer');
+        if(!in_array($_SESSION['user_role'] ?? '', ['customer', 'owner'], true)){
+            http_response_code(403);
+            exit('Accès non autorisé.');
+        }
 
         $id = $_SESSION['user_id'];
 
@@ -55,7 +58,10 @@ class UserController {
     public function edit(){
 
         Auth::session();
-        Auth::privilege('customer');
+        if(!in_array($_SESSION['user_role'] ?? '', ['customer', 'owner'], true)){
+            http_response_code(403);
+            exit('Accès non autorisé.');
+        }
 
         $id = $_SESSION['user_id'];
 
@@ -88,7 +94,10 @@ class UserController {
     public function update(array $data){
 
         Auth::session();
-        Auth::privilege('customer');
+        if(!in_array($_SESSION['user_role'] ?? '', ['customer', 'owner'], true)){
+            http_response_code(403);
+            exit('Accès non autorisé.');
+        }
 
         $id = $_SESSION['user_id'];
 
