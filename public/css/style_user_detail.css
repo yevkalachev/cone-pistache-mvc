@@ -33,11 +33,6 @@
     margin-bottom: 0;
 }
 
-@media (max-width: 600px) {
-    .user-detail__info {
-        padding: var(--spacing-lg);
-    }
-}
 /* ===== BOUTON MODIFIER LE COMPTE ===== */
 
 .user-detail__edit.site-button {
@@ -45,10 +40,16 @@
     align-items: center;
     justify-content: center;
     width: fit-content;
-    margin: 0 auto var(--spacing-section);
+    margin: 0 auto;
     padding: var(--spacing-sm) var(--spacing-xl);
     background-color: var(--color-btn-green);
     color: var(--color-text-black);
     text-align: center;
     text-decoration: none;
+}
+
+@media (max-width: 600px) {
+    .user-detail__info {
+        padding: var(--spacing-lg);
+    }
 }

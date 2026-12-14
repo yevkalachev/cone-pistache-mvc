@@ -21,6 +21,11 @@ Route::get('/user/create', 'UserController@create');
 Route::post('/user/create', 'UserController@store');
 Route::get('/register', 'UserController@create');
 
+// Gestion du profil client
+Route::get('/user', 'UserController@show');
+Route::get('/user/edit', 'UserController@edit');
+Route::post('/user/edit', 'UserController@update');
+
 // Authentification
 Route::get('/login', 'AuthController@create');
 Route::post('/login', 'AuthController@store');

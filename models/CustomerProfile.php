@@ -15,4 +15,17 @@ class CustomerProfile extends CRUD {
         'user_id',
         'city_id'
     ];
+
+    public function selectByUser(int $userId):bool|array{
+        $sql = "SELECT * FROM $this->table WHERE user_id = :user_id";
+        $stmt = $this->prepare($sql);
+        $stmt->bindValue(":user_id", $userId);
+        $stmt->execute();
+        $count = $stmt->rowCount();
+        if($count == 1){
+            return $stmt->fetch();
+        }else{
+            return false;
+        }
+    }
 }
