@@ -1,4 +1,5 @@
 {{ include('layouts/header.php', {title: shop.name}) }}
+<script type="module" src="{{ asset }}/js/favorite.js"></script>
 
 <div class="shop-detail">
     <article class="shop-detail__body grid">
@@ -10,24 +11,29 @@
 
             {% if not guest %}
 
-            <form class="favorite-form shop-detail__favorite"
-                  method="post"
-                  action="{{ base }}/shops/{{ shop.id }}/favorites{% if isFavorite %}/delete{% endif %}">
+            <favorite-toggle {% if isFavorite %}favorite{% endif %}>
 
-                <button class="site-button shop-detail__button"
-                        type="submit">
+                <form class="favorite-form shop-detail__favorite"
+                      method="post"
+                      action="{{ base }}/shops/{{ shop.id }}/favorites{% if isFavorite %}/delete{% endif %}">
 
-                    {% if isFavorite %}
-                    Retirer des favoris
-                    {% else %}
-                    Ajouter aux favoris
-                    {% endif %}
+                    <button class="site-button shop-detail__button"
+                            type="submit">
 
-                </button>
+                        {% if isFavorite %}
+                        Retirer des favoris
+                        {% else %}
+                        Ajouter aux favoris
+                        {% endif %}
 
-            </form>
+                    </button>
+
+                </form>
+
+            </favorite-toggle>
 
             {% endif %}
+
         </header>
 
         <section class="shop-detail__section shop-detail__section--address">

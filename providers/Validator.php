@@ -76,11 +76,3 @@ class Validator {
         if(!$this->isSuccess()) return $this->errors;
     }
 }
-
-?>
-
-<!-- 
-$val ->field('name', '', 'nom')->required();
-
-
-errors = ['name' => 'Nom is required']; -->

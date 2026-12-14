@@ -37,6 +37,8 @@ Route::post('/logout', 'AuthController@delete');
 
 // API
 Route::get('/api/stores', 'ApiController@stores');
+Route::post('/api/cities', 'ApiController@cities');
+Route::post('/api/account/password/validate', 'ApiController@validatePassword');
 
 // Gestion des crèmeries
 Route::get('/shops/owned', 'ShopController@owned');

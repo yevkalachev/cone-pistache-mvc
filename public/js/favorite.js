@@ -84,7 +84,7 @@ class FavoriteToggle extends HTMLElement {
     }
 
     /**
-     * Envoie le formulaire avec fetch puis inverse l'état du favori.
+     * Envoie le formulaire avec fetch puis actualise l'état du favori.
      * @param {SubmitEvent} event
      * @returns {Promise<void>}
      */
@@ -97,6 +97,9 @@ class FavoriteToggle extends HTMLElement {
         try {
             const response = await fetch(this.form.action, {
                 method: "POST",
+                headers: {
+                    "Accept": "application/json"
+                },
                 body: new FormData(this.form)
             });
 
@@ -104,7 +107,13 @@ class FavoriteToggle extends HTMLElement {
                 throw new Error(`Erreur HTTP ${response.status}`);
             }
 
-            this.toggleAttribute("favorite");
+            const data = await response.json();
+
+            if (!data.success || typeof data.favorite !== "boolean") {
+                throw new Error("Réponse invalide");
+            }
+
+            this.toggleAttribute("favorite", data.favorite);
             this.update();
 
             if (this.isFavorite) {

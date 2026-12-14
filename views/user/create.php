@@ -1,4 +1,5 @@
 {{ include('layouts/header.php', {'title': 'Créer un compte'}) }}
+<script type="module" src="{{ asset }}/js/password.js"></script>
 
 <div class="auth-page grid">
 
@@ -60,7 +61,14 @@
                    type="password"
                    id="password"
                    name="password"
+                   aria-describedby="password-hint"
                    required>
+
+            <p class="auth-page__hint"
+               id="password-hint"
+               aria-live="polite">
+                Le mot de passe doit contenir entre 8 et 20 caractères.
+            </p>
         </div>
 
         <button type="submit" class="site-button auth-page__button">

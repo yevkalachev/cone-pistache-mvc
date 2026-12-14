@@ -80,6 +80,19 @@ class FavoriteController
             return;
         }
 
+        // Réponse JSON pour JavaScript
+        if (($_SERVER['HTTP_ACCEPT'] ?? '') === 'application/json') {
+
+            header('Content-Type: application/json');
+
+            echo json_encode([
+                'success' => true,
+                'favorite' => true
+            ]);
+
+            exit;
+        }
+
         header('Location: ' . BASE . '/shops/' . $shopId);
         exit;
     }
@@ -98,6 +111,19 @@ class FavoriteController
             http_response_code(500);
             echo "Impossible de supprimer le favori.";
             return;
+        }
+
+        // Réponse JSON pour JavaScript
+        if (($_SERVER['HTTP_ACCEPT'] ?? '') === 'application/json') {
+
+            header('Content-Type: application/json');
+
+            echo json_encode([
+                'success' => true,
+                'favorite' => false
+            ]);
+
+            exit;
         }
 
         header('Location: ' . BASE . '/shops/' . $shopId);

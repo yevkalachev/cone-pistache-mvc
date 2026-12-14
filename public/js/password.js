@@ -59,17 +59,22 @@ customElements.define("password-toggle", PasswordToggle);
  * update le message de validation du password a chaque touche entrée.
  */
 function main() {
-    const input = document.querySelector('form[action="/register"] [type=password]');
+    const input = document.querySelector('#password');
 
     if (!input) {
         return;
     }
 
-    const message = document.querySelector('form[action="/register"] .auth-page__hint');
-    const defaultMessage = message.textContent;
-    input.addEventListener('input', () => updateMessage(input, message, defaultMessage))
-}
+    const message = document.querySelector('.auth-page__hint');
 
+    if (!message) {
+        return;
+    }
+
+    const defaultMessage = message.textContent;
+
+    input.addEventListener('input', () => updateMessage(input, message, defaultMessage));
+}
 /**
  * Envoie le password au server pour la validation
  * 
@@ -101,9 +106,10 @@ async function checkPassword(password) {
     const invalid = 422;
     const response = await PasswordValidation(password);
 
-    if(!response.status === invalid && !response.status === valid) {
+    if(response.status !== invalid && response.status !== valid) {
         throw new RequestError(`HTTP error: ${response.status}`);
     }
+
     try {
         return await response.json();
     } catch {
@@ -121,12 +127,15 @@ async function updateMessage(input, message, defaultMessage) {
     try {
         const validation = await checkPassword(input.value);
         message.textContent = validation.valid
-        ? "Mot de passe valide" 
-        : validation.field_errors.password;
+            ? "Mot de passe valide"
+            : validation.field_errors.password;
+
     } catch(error) {
+
         if(!(error instanceof RequestError)) {
             throw error;
         }
+
         message.textContent = defaultMessage;
     }
 }

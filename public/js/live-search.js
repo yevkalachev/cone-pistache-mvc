@@ -20,7 +20,7 @@ class RequestError extends Error {}
 class LiveSearch extends HTMLElement {
     static observedAttributes = ["endpoint"];
 
-    static #defaultEndpoint = "/api/shops";
+    static #defaultEndpoint = "/api/stores";
 
     /** @type {string} */
     #endpoint = LiveSearch.#defaultEndpoint;
@@ -47,15 +47,13 @@ class LiveSearch extends HTMLElement {
         if(!form) {
             return;
         }
-        const select = this.querySelector("#sort");
-        const proximityOption = this.#addProximityOption(select);
 
         const shopsEl = this.#createShopsElement(form);
         const errorEl = this.#createErrorElement();
         shopsEl.before(errorEl);
 
         form.addEventListener("submit", (event) => {
-            this.#searchShops(event, form, select, proximityOption.value, shopsEl, errorEl);
+            this.#searchShops(event, form, shopsEl, errorEl);
         });
     }
 
@@ -224,15 +222,10 @@ class LiveSearch extends HTMLElement {
 
         linkEl.append(imageEl);
 
-        const figcaptionEl = document.createElement("figcaption");
-        figcaptionEl.className = "shop-card__caption";
-        figcaptionEl.append(image.caption);
-
         const figureEl = document.createElement("figure");
         figureEl.className = "shop-card__figure";
 
         figureEl.append(linkEl);
-        figureEl.append(figcaptionEl);
 
         return figureEl;
     }
@@ -260,12 +253,8 @@ class LiveSearch extends HTMLElement {
      * @returns {HTMLElement}
      */
     #createShopAddress(address) {
-        const addressEl = document.createElement("address");
-        addressEl.append(
-            address.street,
-            document.createElement("br"),
-            `${address.city}, ${address.province}`,
-        );
+        const addressEl = document.createElement("p");
+        addressEl.textContent = address.street;
 
         return addressEl;
     }
@@ -304,7 +293,7 @@ class LiveSearch extends HTMLElement {
         const cardBodyEl = document.createElement("article");
         cardBodyEl.className = "shop-card__body";
 
-        if(shop.image) {
+        if(shop.image && shop.image.url) {
             cardBodyEl.append(this.#createShopFigure(shop.image, this.#createShopLink(shopUrl)));
         }
 
@@ -345,6 +334,7 @@ class LiveSearch extends HTMLElement {
     #renderShops(shops, shopsEl, activeCategories) {
         if (shops.length === 0) {
             const noShopsEl = document.createElement("p");
+            noShopsEl.className = "shop-list__empty";
             noShopsEl.textContent = "Aucune crèmerie trouvée.";
 
             shopsEl.replaceChildren(noShopsEl);
@@ -352,7 +342,8 @@ class LiveSearch extends HTMLElement {
         }
 
         const countShopsEl = document.createElement("p");
-        countShopsEl.textContent = `${shops.length} crèmeries trouvée(s).`;
+        countShopsEl.className = "shop-list__count";
+        countShopsEl.textContent = `${shops.length} crèmerie(s) trouvée(s)`;
 
         const shopListEl = document.createElement("div");
         shopListEl.className = "shop-list";
@@ -402,17 +393,13 @@ class LiveSearch extends HTMLElement {
      * Bloque le rechargement de la page, construit l'adresse url avec son historique, récupère les crèmeries avec l'API et les affiche.
      * @param {SubmitEvent} event
      * @param {HTMLFormElement} form
-     * @param {HTMLSelectElement} select
-     * @param {string} proximityValue
      * @param {HTMLDivElement} shopsEl
      * @param {HTMLParagraphElement} errorEl
      * @returns {Promise<void>}
      */
-    async #searchShops(event, form, select, proximityValue, shopsEl, errorEl) {
+    async #searchShops(event, form, shopsEl, errorEl) {
         event.preventDefault();
         errorEl.textContent = "";
-
-        await this.#sortByProximity(form, select, proximityValue);
 
         const formData = new FormData(form);
         const apiUrl = this.#buildUrl(this.#endpoint, formData);

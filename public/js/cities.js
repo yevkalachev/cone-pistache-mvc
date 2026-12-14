@@ -4,8 +4,8 @@
  * @returns {void}
  */
 function main() {
-    const provinceSelect = document.getElementById("province");
-    const citySelect = document.getElementById("city");
+    const provinceSelect = document.getElementById("province_id");
+    const citySelect = document.getElementById("city_id");
 
     if (!provinceSelect || !citySelect) {
         return;
@@ -64,8 +64,9 @@ async function filtrerVilles(provinceId, citySelect, toutesLesVilles, villeSelec
     try {
         idsVilles = await fetchCityIds(provinceId);
     } catch (error) {
-        console.error("Erreur lors du chargement des villes :", error);
-        idsVilles = toutesLesVilles.map((ville) => ville.value);
+        citySelect.innerHTML = "";
+        ajouterOption(citySelect, "", "Impossible de charger les villes");
+        return;
     }
 
     for (const ville of toutesLesVilles) {
@@ -100,6 +101,11 @@ async function fetchCityIds(provinceId) {
     }
 
     const data = await response.json();
+
+    if (!data || !Array.isArray(data.city_ids)) {
+        throw new Error("Réponse invalide");
+    }
+
     return data.city_ids.map(String);
 }
 
