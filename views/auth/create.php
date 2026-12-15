@@ -35,11 +35,14 @@
             <label class="site-form-label" for="password">
                 Mot de passe
             </label>
-            <input class="site-form-input"
-                   type="password"
-                   id="password"
-                   name="password"
-                   required>
+
+            <password-toggle>
+                <input class="site-form-input"
+                       type="password"
+                       id="password"
+                       name="password"
+                       required>
+            </password-toggle>
         </div>
 
         <button type="submit" class="site-button auth-page__button">

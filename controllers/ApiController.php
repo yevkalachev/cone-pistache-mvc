@@ -86,7 +86,7 @@ class ApiController {
 
         $val = new Validator;
 
-        $val->field('password', $password)
+        $val->field('password', $password, 'mot de passe')
             ->required()->min(8)->max(20);
 
         header('Content-Type: application/json');

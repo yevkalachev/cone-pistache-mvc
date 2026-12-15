@@ -1,4 +1,5 @@
 {{ include('layouts/header.php', {'title': 'Créer un compte'}) }}
+
 <script type="module" src="{{ asset }}/js/password.js"></script>
 
 <div class="auth-page grid">
@@ -58,12 +59,15 @@
             <label class="site-form-label" for="password">
                 Mot de passe
             </label>
-            <input class="site-form-input"
-                   type="password"
-                   id="password"
-                   name="password"
-                   aria-describedby="password-hint"
-                   required>
+
+            <password-toggle>
+                <input class="site-form-input"
+                       type="password"
+                       id="password"
+                       name="password"
+                       aria-describedby="password-hint"
+                       required>
+            </password-toggle>
 
             <p class="auth-page__hint"
                id="password-hint"

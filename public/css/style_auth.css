@@ -23,8 +23,9 @@
 }
 
 .auth-page__toggle {
-    margin-top: var(--spacing-sm);
-    align-self: flex-start;
+    margin-top: 0;
+    align-self: center;
+    flex-shrink: 0;
     width: var(--size-icon-button);
     height: var(--size-icon-button);
     padding: 0;
@@ -69,4 +70,39 @@
     .auth-page__card {
         grid-column: 1 / -1;
     }
+}
+
+/* ===== CHAMP DU MOT DE PASSE ===== */
+
+.auth-page password-toggle {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-sm);
+}
+
+.auth-page password-toggle .site-form-input {
+    flex: 1;
+    min-width: 0;
+}
+
+/* ===== MESSAGE DE VALIDATION ===== */
+
+.auth-page__hint {
+    font-size: var(--text-btn-size);
+    line-height: var(--text-btn-line);
+}
+.auth-page password-toggle {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-sm);
+}
+
+.auth-page password-toggle .site-form-input {
+    flex: 1;
+    min-width: 0;
+}
+
+.auth-page__hint {
+    font-size: var(--text-btn-size);
+    line-height: var(--text-btn-line);
 }
