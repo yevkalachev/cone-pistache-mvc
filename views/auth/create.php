@@ -1,5 +1,7 @@
 {{ include('layouts/header.php', {'title': 'Se connecter'}) }}
 
+<script type="module" src="{{ asset }}/js/password.js"></script>
+
 <div class="auth-page grid">
 
     <form class="auth-page__card" method="post">

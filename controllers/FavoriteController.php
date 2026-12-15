@@ -51,7 +51,8 @@ class FavoriteController
         }
 
         return View::render('shop/favorites', [
-            'shops' => $shops
+            'shops' => $shops,
+            'favorites' => true
         ]);
     }
 
@@ -126,7 +127,11 @@ class FavoriteController
             exit;
         }
 
-        header('Location: ' . BASE . '/shops/' . $shopId);
+        if (isset($data['from_favorites'])) {
+            header('Location: ' . BASE . '/shops/favorites');
+        } else {
+            header('Location: ' . BASE . '/shops/' . $shopId);
+        }
         exit;
     }
 }

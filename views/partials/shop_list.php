@@ -8,6 +8,28 @@
     <div class="shop-card">
         <article class="shop-card__body">
 
+            {% if favorites|default(false) %}
+
+            <div class="shop-card__favorite">
+
+                <form
+                      method="post"
+                      action="{{ base }}/shops/{{ shop.id }}/favorites/delete">
+
+                    <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+
+                    <input type="hidden" name="from_favorites" value="1">
+
+                    <button class="site-button" type="submit">
+                        Retirer des favoris
+                    </button>
+
+                </form>
+
+            </div>
+
+            {% endif %}
+
             {% if shop.images %}
             {% set image = shop.images|first %}
 
@@ -63,6 +85,7 @@
                 <form method="post"
                       action="{{ base }}/shops/delete/{{ shop.id }}"
                       onsubmit="return confirm('Voulez-vous vraiment supprimer cette crèmerie ?');">
+
                     <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
 
                     <button class="site-button" type="submit">

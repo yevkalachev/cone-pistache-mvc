@@ -146,3 +146,9 @@
   font-size: 12px;
   text-align: center;
 }
+
+.shop-card__favorite {
+  display: flex;
+  justify-content: center;
+  margin-bottom: var(--spacing-xxxl);
+}

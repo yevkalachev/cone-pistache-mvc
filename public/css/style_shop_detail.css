@@ -19,12 +19,15 @@
     background-color: var(--color-hoverbtn-brown);
 }
 
-.shop-detail__favorite .site-button {
+.shop-detail__favorite .site-button,
+.shop-card__favorite .site-button {
     font-weight: var(--font-bold);
     background-color: var(--color-btn-green);
+    border-radius: var(--border-radius-xs);
 }
 
-.shop-detail__favorite .site-button:hover {
+.shop-detail__favorite .site-button:hover,
+.shop-card__favorite .site-button:hover {
     background-color: var(--color-hoverbtn-brown);
 }
 
