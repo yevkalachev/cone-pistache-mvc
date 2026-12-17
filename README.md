@@ -139,8 +139,3 @@ Le modèle vérifie l'identifiant du client et le statut avant l'annulation ou l
 - Le filtre de proximité, la confirmation du mot de passe et certaines améliorations dynamiques des images ne sont pas intégrés comme fonctionnalités finalisées.
 - Certains comptes de démonstration importés peuvent nécessiter un profil client associé (cas observé avec Marie Dubois). Vérifier la cohérence des données avant la démonstration.
 - La validation de la longueur du mot de passe côté serveur utilise une longueur en octets; les caractères multioctets peuvent donc donner une différence avec la validation côté navigateur.
-
-### État de validation
-Les fonctionnalités principales ont été vérifiées progressivement avec l'utilisateur. Le 17 décembre 2026, la création, la consultation, l'annulation et la suppression des commandes ainsi que l'affichage des boutons ont été confirmés. Le commit `9120f2a` (« Gestion des commandes et harmonisation des boutons ») est synchronisé sur la branche `main` de GitHub; l'utilisateur a également confirmé le fonctionnement du site WebDev après la synchronisation finale des CSS. Une réinstallation complète à partir d'une base vide, un contrôle d'accessibilité exhaustif et une vérification croisée avec un second propriétaire ne sont pas établis comme validés. Ce document n'annonce pas de nouveaux tests indépendants.
-
-Ce projet est réalisé dans un contexte pédagogique. La documentation technique finale détaillera l'installation, la base de données, les choix de conception et les limitations.
