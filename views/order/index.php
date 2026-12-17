@@ -24,10 +24,50 @@
             Total : {{ order.total|number_format(2, ',', ' ') }} $
         </p>
 
-        <a href="{{ base }}/orders/{{ order.id }}"
-           class="order-list__link site-button">
-            Voir les détails
-        </a>
+        <div class="order-list__actions">
+
+            <a href="{{ base }}/orders/{{ order.id }}"
+               class="order-list__link site-button">
+                Voir les détails
+            </a>
+
+            {% if order.status == 'En attente' %}
+
+            <form method="post"
+                  action="{{ base }}/orders/{{ order.id }}/cancel"
+                  onsubmit="return confirm('Voulez-vous vraiment annuler cette commande ?');">
+
+                <input type="hidden"
+                       name="csrf_token"
+                       value="{{ csrf_token }}">
+
+                <button type="submit"
+                        class="site-button site-button__danger">
+                    Annuler la commande
+                </button>
+
+            </form>
+
+            {% elseif order.status == 'Annulée' %}
+
+            <form method="post"
+                  action="{{ base }}/orders/{{ order.id }}/delete"
+                  onsubmit="return confirm('Voulez-vous vraiment supprimer définitivement cette commande ?');">
+
+                <input type="hidden"
+                       name="csrf_token"
+                       value="{{ csrf_token }}">
+
+                <button type="submit"
+                        class="site-button site-button__danger">
+                    Supprimer la commande
+                </button>
+
+            </form>
+
+            {% endif %}
+
+        </div>
 
     </article>
 

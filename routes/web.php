@@ -30,6 +30,12 @@ Route::post('/user/edit', 'UserController@update');
 Route::get('/orders', 'OrderController@index');
 Route::get('/orders/{id}', 'OrderController@show');
 
+Route::get('/shops/{id}/order', 'OrderController@create');
+Route::post('/shops/{id}/order', 'OrderController@store');
+
+Route::post('/orders/{id}/cancel', 'OrderController@cancel');
+Route::post('/orders/{id}/delete', 'OrderController@delete');
+
 // Authentification
 Route::get('/login', 'AuthController@create');
 Route::post('/login', 'AuthController@store');

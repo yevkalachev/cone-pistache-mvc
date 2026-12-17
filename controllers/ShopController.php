@@ -3,6 +3,7 @@
 namespace App\Controllers;
 
 use App\Models\Shop;
+use App\Models\Product;
 use App\Models\Favorite;
 use App\Models\City;
 use App\Models\Province;
@@ -80,6 +81,9 @@ class ShopController
 
         $reviews = $shopModel->selectReviews($id);
 
+        $productModel = new Product;
+        $products = $productModel->selectByShop($id);
+
         $isFavorite = false;
 
         if (isset($_SESSION['user_id'])) {
@@ -96,7 +100,8 @@ class ShopController
             'shop' => $shop,
             'images' => $images,
             'reviews' => $reviews,
-            'isFavorite' => $isFavorite
+            'isFavorite' => $isFavorite,
+            'products' => $products
         ]);
     }
 

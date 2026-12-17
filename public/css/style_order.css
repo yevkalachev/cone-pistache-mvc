@@ -25,34 +25,6 @@
     font-weight: var(--font-bold);
 }
 
-/* ===== BOUTON VOIR LES DETAILS ===== */
-
-.order-list__link.site-button {
-    width: fit-content;
-    margin: var(--spacing-md) auto 0;
-}
-
-/* ===== LISTE VIDE ===== */
-
-.order-list__empty {
-    text-align: center;
-    padding: var(--spacing-xxl);
-}
-
-/* ===== MODE SOMBRE ===== */
-
-.dark-mode .order-list__card {
-    border-color: var(--color-text-white);
-}
-
-/* ===== RESPONSIVE ===== */
-
-@media (max-width: 600px) {
-    .order-list__card {
-        padding: var(--spacing-lg);
-    }
-}
-
 /* ===== DETAILS DE LA COMMANDE ===== */
 
 .order-detail {
@@ -74,6 +46,78 @@
     margin-top: var(--spacing-xl);
     color: var(--color-title-red);
 }
+
+/* ===== ACTIONS DES COMMANDES ===== */
+
+.order-list__actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: var(--spacing-md);
+    margin-top: var(--spacing-xl);
+}
+
+.order-list__actions form {
+    margin: 0;
+}
+
+.order-list__actions .site-button {
+    width: auto;
+    margin: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+}
+
+
+/* ===== TOTAL DE LA COMMANDE ===== */
+
+.order-detail__total {
+    margin-top: var(--spacing-md);
+    font-weight: var(--font-bold);
+    text-align: right;
+}
+
+/* ===== ERREURS DE COMMANDE ===== */
+
+.order-create__error {
+    color: var(--color-title-red);
+    border: var(--border-default);
+    border-color: var(--color-title-red);
+    border-radius: var(--border-radius-xs);
+    padding: var(--spacing-md);
+}
+
+.dark-mode .order-create__error {
+    color: var(--color-text-white);
+    border-color: var(--color-text-white);
+}
+
+
+/* ===== COMMANDE SANS PRODUITS ===== */
+
+.order-detail__empty {
+    text-align: center;
+    padding: var(--spacing-md);
+}
+
+
+/* ===== LISTE VIDE ===== */
+
+.order-list__empty {
+    text-align: center;
+    padding: var(--spacing-xxl);
+}
+
+
+/* ===== BOUTON VOIR LES DETAILS ===== */
+
+/*.order-list__link.site-button {*/
+/*    width: fit-content;*/
+/*    margin: var(--spacing-md) auto 0;*/
+/*}*/
 
 /* ===== TABLEAU DES PRODUITS ===== */
 
@@ -100,14 +144,6 @@
     font-weight: var(--font-bold);
 }
 
-/* ===== TOTAL DE LA COMMANDE ===== */
-
-.order-detail__total {
-    margin-top: var(--spacing-md);
-    font-weight: var(--font-bold);
-    text-align: right;
-}
-
 /* ===== BOUTON DE RETOUR ===== */
 
 .order-detail__back.site-button {
@@ -115,14 +151,30 @@
     margin: var(--spacing-md) auto 0;
 }
 
-/* ===== COMMANDE SANS PRODUITS ===== */
+/* ===== BOUTONS DU FORMULAIRE DE COMMANDE ===== */
 
-.order-detail__empty {
-    text-align: center;
-    padding: var(--spacing-md);
+.order-create__actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: var(--spacing-md);
+    margin-top: var(--spacing-xl);
 }
 
+.order-create__actions .site-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+}
+
+
 /* ===== MODE SOMBRE ===== */
+
+.dark-mode .order-list__card {
+    border-color: var(--color-text-white);
+}
 
 .dark-mode .order-detail,
 .dark-mode .order-detail__table td,
@@ -135,6 +187,12 @@
 }
 
 /* ===== RESPONSIVE ===== */
+
+@media (max-width: 600px) {
+    .order-list__card {
+        padding: var(--spacing-lg);
+    }
+}
 
 @media (max-width: 600px) {
     .order-detail {

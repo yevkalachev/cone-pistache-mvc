@@ -231,6 +231,32 @@ address {
     font-weight: var(--font-medium);
 }
 
+/* ===== ALIGNEMENT DU TEXTE DES BOUTONS ===== */
+
+a.site-button,
+.auth-page__button.site-button,
+.user-detail__edit.site-button,
+.user-edit__password-link.site-button,
+.shop-detail__header a.site-button,
+.shop-card__favorite .site-button,
+.filter-form__actions a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    line-height: var(--text-btn-line);
+    padding-top: calc(var(--spacing-sm) + 2px);
+    padding-bottom: calc(var(--spacing-sm) - 2px);
+}
+
+/* ===== ALIGNEMENT DES BOUTONS DE COMMANDE ===== */
+
+.order-list__actions .order-list__link,
+.order-detail__back.site-button {
+    padding-top: var(--spacing-sm);
+    padding-bottom: var(--spacing-sm);
+}
+
 /* ===== Marge ===== */
 
 .shop-list__count {

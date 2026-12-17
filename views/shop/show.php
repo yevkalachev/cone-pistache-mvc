@@ -80,6 +80,64 @@
         </section>
         {% endif %}
 
+        <section class="shop-detail__section shop-detail__section--products">
+
+            <h2 class="shop-detail__heading">Nos produits</h2>
+
+            {% if products %}
+
+            <ul class="product-list">
+
+                {% for product in products %}
+
+                <li class="product-list__item">
+
+                    <h3 class="product-list__name">
+                        {{ product.nom }}
+                    </h3>
+
+                    <p class="product-list__description">
+                        {{ product.description }}
+                    </p>
+
+                    <p class="product-list__price">
+                        {{ product.prix|number_format(2, ',', ' ') }} $
+                    </p>
+
+                </li>
+
+                {% endfor %}
+
+            </ul>
+
+            <div class="shop-detail__order">
+
+                {% if guest %}
+
+                <a class="site-button"
+                   href="{{ base }}/login">
+                    Se connecter pour commander
+                </a>
+
+                {% elseif session.user_role == 'customer' %}
+
+                <a class="site-button"
+                   href="{{ base }}/shops/{{ shop.id }}/order">
+                    Passer une commande
+                </a>
+
+                {% endif %}
+
+            </div>
+
+            {% else %}
+
+            <p>Aucun produit disponible pour le moment.</p>
+
+            {% endif %}
+
+        </section>
+
     </article>
 </div>
 

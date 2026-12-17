@@ -70,4 +70,165 @@ class Order extends CRUD {
 
         return $stmt->fetchAll(\PDO::FETCH_ASSOC);
     }
+    public function createWithProducts(
+        int $userId,
+        int $shopId,
+        array $quantities
+    ): int {
+
+        if (empty($quantities)) {
+            throw new \InvalidArgumentException(
+                "Vous devez sélectionner au moins un produit."
+            );
+        }
+
+        $this->beginTransaction();
+
+        try {
+
+            $orderNumber = 'CMD-' . strtoupper(
+                    bin2hex(random_bytes(8))
+                );
+
+            $orderId = $this->insert([
+                'order_number' => $orderNumber,
+                'status' => 'En attente',
+                'user_id' => $userId,
+                'shops_id' => $shopId
+            ]);
+
+            if (!$orderId) {
+                throw new \Exception(
+                    "Impossible de créer la commande."
+                );
+            }
+
+            $sql = "INSERT INTO product_has_orders
+                    (product_id, orders_id, quantite, prix)
+                SELECT id, :orders_id, :quantite, prix
+                FROM product
+                WHERE id = :product_id
+                AND shops_id = :shops_id";
+
+            $stmt = $this->prepare($sql);
+
+            foreach ($quantities as $productId => $quantity) {
+
+                $result = $stmt->execute([
+                    'product_id' => $productId,
+                    'orders_id' => $orderId,
+                    'quantite' => $quantity,
+                    'shops_id' => $shopId
+                ]);
+
+                if (!$result || $stmt->rowCount() !== 1) {
+                    throw new \Exception(
+                        "Impossible d'ajouter le produit."
+                    );
+                }
+            }
+
+            $this->commit();
+
+            return (int)$orderId;
+
+        } catch (\Throwable $e) {
+
+            if ($this->inTransaction()) {
+                $this->rollBack();
+            }
+
+            throw $e;
+        }
+    }
+    public function cancelByUser(int $id, int $userId): bool {
+
+        $sql = "UPDATE orders
+            SET status = 'Annulée'
+            WHERE id = :id
+            AND user_id = :user_id
+            AND status = 'En attente'";
+
+        $stmt = $this->prepare($sql);
+
+        $stmt->bindValue(':id', $id, \PDO::PARAM_INT);
+        $stmt->bindValue(':user_id', $userId, \PDO::PARAM_INT);
+
+        $stmt->execute();
+
+        return $stmt->rowCount() === 1;
+    }
+    public function deleteByUser(int $id, int $userId): bool {
+
+        $this->beginTransaction();
+
+        try {
+
+            $sql = "SELECT id
+                FROM orders
+                WHERE id = :id
+                AND user_id = :user_id
+                AND status = 'Annulée'
+                FOR UPDATE";
+
+            $stmt = $this->prepare($sql);
+
+            $stmt->execute([
+                'id' => $id,
+                'user_id' => $userId
+            ]);
+
+            if (!$stmt->fetchColumn()) {
+
+                $this->rollBack();
+
+                return false;
+            }
+
+            // Supprimer les produits associés à la commande
+
+            $sql = "DELETE FROM product_has_orders
+                WHERE orders_id = :id";
+
+            $stmt = $this->prepare($sql);
+
+            if (!$stmt->execute(['id' => $id])) {
+                throw new \Exception(
+                    "Impossible de supprimer les lignes de commande."
+                );
+            }
+
+            // Supprimer la commande
+
+            $sql = "DELETE FROM orders
+                WHERE id = :id
+                AND user_id = :user_id
+                AND status = 'Annulée'";
+
+            $stmt = $this->prepare($sql);
+
+            $stmt->execute([
+                'id' => $id,
+                'user_id' => $userId
+            ]);
+
+            if ($stmt->rowCount() !== 1) {
+                throw new \Exception(
+                    "Impossible de supprimer la commande."
+                );
+            }
+
+            $this->commit();
+
+            return true;
+
+        } catch (\Throwable $e) {
+
+            if ($this->inTransaction()) {
+                $this->rollBack();
+            }
+
+            throw $e;
+        }
+    }
 }
